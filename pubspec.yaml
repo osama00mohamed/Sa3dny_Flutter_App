@@ -1,0 +1,37 @@
+name: sa3dny
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  intl: ^0.20.2
+  flutter_localizations:
+    sdk: flutter
+  provider: ^6.1.5+1
+  cupertino_icons: ^1.0.8
+  animated_text_kit: ^4.3.0
+  google_fonts: ^8.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_launcher_icons: ^0.14.4
+  flutter_lints: ^5.0.0   
+
+flutter_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/Logo0.PNG"
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/icons/Green_logo.PNG
+    - assets/icons/White_logo.PNG
