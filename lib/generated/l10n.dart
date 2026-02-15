@@ -406,12 +406,7 @@ class S {
 
   /// `otpHint`
   String get otpHint {
-    return Intl.message(
-      'otpHint',
-      name: 'otpHint',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('otpHint', name: 'otpHint', desc: '', args: []);
   }
 
   /// `verify`
@@ -434,6 +429,51 @@ class S {
     return Intl.message('resend', name: 'resend', desc: '', args: []);
   }
 
+  /// `createNewPasswordDescription`
+  String get createNewPasswordDescription {
+    return Intl.message(
+      'createNewPasswordDescription',
+      name: 'createNewPasswordDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `resetPassword`
+  String get resetPassword {
+    return Intl.message(
+      'resetPassword',
+      name: 'resetPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `passwordChangedTitle`
+  String get passwordChangedTitle {
+    return Intl.message(
+      'passwordChangedTitle',
+      name: 'passwordChangedTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `passwordChangedDescription`
+  String get passwordChangedDescription {
+    return Intl.message(
+      'passwordChangedDescription',
+      name: 'passwordChangedDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `backToLogin`
+  String get backToLogin {
+    return Intl.message('backToLogin', name: 'backToLogin', desc: '', args: []);
+  }
+  
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

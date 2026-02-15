@@ -14,7 +14,6 @@ class OtpView extends StatelessWidget {
         backgroundColor: Colors.white,
         elevation: 0,
         centerTitle: false,
-        // استبدال IconButton بالـ CustomBackButton الجديد
         leading: const Padding(
           padding: EdgeInsets.only(left: 12.0, top: 8.0, bottom: 8.0),
           child: CustomBackButton(),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:sa3dny/features/auth/presentation/views/widgets/custom_button.dart';
+import 'package:sa3dny/features/auth/verify/presentation/views/create_new_password_view.dart';
 import 'package:sa3dny/generated/l10n.dart';
 
 class OtpViewBody extends StatelessWidget {
@@ -37,7 +38,17 @@ class OtpViewBody extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 32),
-          CustomButton(text: S.of(context).verify, onPressed: () {}),
+          CustomButton(
+            text: S.of(context).verify,
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const CreateNewPasswordView(),
+                ),
+              );
+            },
+          ),
           const SizedBox(height: 40),
           _buildResendRow(context),
           const SizedBox(height: 20),
