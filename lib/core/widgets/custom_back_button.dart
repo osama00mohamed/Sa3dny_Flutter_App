@@ -18,13 +18,13 @@ class CustomBackButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: const Color(0xFFE8ECF4),
-            width: 1.2, // زيادة سمك الإطار قليلاً للوضوح
+            width: 1.2, 
           ),
         ),
         child: const Icon(
           Icons.arrow_back_ios_new,
           color: Colors.black,
-          size: 20, // تكبير حجم الأيقونة لتتناسب مع الحجم الجديد
+          size: 20, 
         ),
       ),
     );

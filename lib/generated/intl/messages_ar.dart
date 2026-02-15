@@ -96,6 +96,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "لم تستلم الرمز؟",
     ),
     "resend": MessageLookupByLibrary.simpleMessage("إعادة إرسال"),
+    "passwordChangedTitle": MessageLookupByLibrary.simpleMessage("تم تغيير كلمة المرور!"),
+    "passwordChangedDescription": MessageLookupByLibrary.simpleMessage(
+      "تم تغيير كلمة المرور الخاصة بك بنجاح.",
+    ),
+    "backToLogin": MessageLookupByLibrary.simpleMessage("العودة لتسجيل الدخول"),
+    "createNewPasswordDescription": MessageLookupByLibrary.simpleMessage(
+      "يجب أن تكون كلمة المرور الجديدة فريدة عن الكلمات المستخدمة سابقاً.",
+    ),
+    "resetPassword": MessageLookupByLibrary.simpleMessage("إعادة تعيين كلمة المرور"),
     
 
   };

@@ -89,6 +89,12 @@ class MessageLookup extends MessageLookupByLibrary {
   "verify": MessageLookupByLibrary.simpleMessage("Verify"),
   "didNotReceiveCode": MessageLookupByLibrary.simpleMessage("Didn't receive code?"),
   "resend": MessageLookupByLibrary.simpleMessage("Resend"),
+  "createNewPasswordDescription": MessageLookupByLibrary.simpleMessage("Your new password must be unique from those previously used."),
+  "resetPassword": MessageLookupByLibrary.simpleMessage("Reset Password"),
+  "passwordChangedTitle": MessageLookupByLibrary.simpleMessage("Password Changed!"),
+  "passwordChangedDescription": MessageLookupByLibrary.simpleMessage("Your password has been changed successfully."),
+  "backToLogin": MessageLookupByLibrary.simpleMessage("Back to Login"),
+
   
 };
 }

@@ -33,5 +33,13 @@
   "otpHint": "Enter the verification code we just sent on your email address.",
   "verify": "Verify",
   "didNotReceiveCode": "Didn't received code? ",
-  "resend": "Resend"
+  "resend": "Resend",
+  "createNewPassword": "Create new password",
+  "createNewPasswordDescription": "Your new password must be unique from those previously used.",
+  "newPassword": "New Password",
+  "confirmPassword": "Confirm Password",
+  "resetPassword": "Reset Password",
+  "passwordChangedTitle": "Password Changed!",
+  "passwordChangedDescription": "Your password has been changed successfully.",
+  "backToLogin": "Back to Login"
 }

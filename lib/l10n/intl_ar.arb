@@ -33,6 +33,14 @@
   "otpHint": "أدخل رمز التحقق الذي أرسلناه للتو إلى بريدك الإلكتروني.",
   "verify": "تحقق",
   "didNotReceiveCode": "لم تصلك الرسالة؟ ",
-  "resend": "إعادة إرسال"
+  "resend": "إعادة إرسال",
+  "createNewPassword": "إنشاء كلمة مرور جديدة",
+  "createNewPasswordDescription": "يجب أن تكون كلمة المرور الجديدة فريدة عن الكلمات المستخدمة سابقاً.",
+  "newPassword": "كلمة المرور الجديدة",
+  "confirmPassword": "تأكيد كلمة المرور",
+  "resetPassword": "إعادة تعيين كلمة المرور",
+  "passwordChangedTitle": "تم تغيير كلمة المرور!",
+  "passwordChangedDescription": "لقد تم تغيير كلمة مرورك بنجاح.",
+  "backToLogin": "العودة لتسجيل الدخول"
 
 }
