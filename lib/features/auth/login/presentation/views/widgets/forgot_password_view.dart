@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
-// استيراد الملف الجديد
 import 'package:sa3dny/core/widgets/custom_back_button.dart';
 import 'package:sa3dny/features/auth/presentation/views/widgets/custom_button.dart';
 import 'package:sa3dny/features/auth/presentation/views/widgets/custom_text_field.dart';
 import 'package:sa3dny/features/auth/verify/presentation/views/otp_view.dart';
 import 'package:sa3dny/generated/l10n.dart';
-import 'package:sa3dny/core/widgets/language_switcher_widget.dart';
 import 'package:sa3dny/core/utils/app_validators.dart';
 
 class ForgotPasswordView extends StatefulWidget {
@@ -27,17 +25,16 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
         backgroundColor: Colors.white,
         elevation: 0,
         centerTitle: false,
-        // استخدام الزر الجديد هنا
         leading: const Padding(
           padding: EdgeInsets.only(left: 12.0, top: 8.0, bottom: 8.0),
           child: CustomBackButton(),
         ),
-        actions: const [
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-            child: LanguageSwitcherWidget(),
-          ),
-        ],
+        // actions: const [
+        //   Padding(
+        //     padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+        //     child: LanguageSwitcherWidget(),
+        //   ),
+        // ],
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24.0),

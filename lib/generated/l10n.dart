@@ -473,7 +473,116 @@ class S {
   String get backToLogin {
     return Intl.message('backToLogin', name: 'backToLogin', desc: '', args: []);
   }
-  
+
+  /// `homeServices`
+  String get homeServices {
+    return Intl.message(
+      'homeServices',
+      name: 'homeServices',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `educationalServices`
+  String get educationalServices {
+    return Intl.message(
+      'educationalServices',
+      name: 'educationalServices',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `healthServices`
+  String get healthServices {
+    return Intl.message(
+      'healthServices',
+      name: 'healthServices',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `accommodationServices`
+  String get accommodationServices {
+    return Intl.message(
+      'accommodationServices',
+      name: 'accommodationServices',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `services`
+  String get services {
+    return Intl.message('services', name: 'services', desc: '', args: []);
+  }
+
+  /// `points`
+  String get points {
+    return Intl.message('points', name: 'points', desc: '', args: []);
+  }
+
+  /// `settings`
+  String get settings {
+    return Intl.message('settings', name: 'settings', desc: '', args: []);
+  }
+
+  /// `language`
+  String get language {
+    return Intl.message('language', name: 'language', desc: '', args: []);
+  }
+
+  /// `homeServicesDesc`
+  String get homeServicesDesc {
+    return Intl.message(
+      'homeServicesDesc',
+      name: 'homeServicesDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `educationalServicesDesc`
+  String get educationalServicesDesc {
+    return Intl.message(
+      'educationalServicesDesc',
+      name: 'educationalServicesDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `healthServicesDesc`
+  String get healthServicesDesc {
+    return Intl.message(
+      'healthServicesDesc',
+      name: 'healthServicesDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `accommodationServicesDesc`
+  String get accommodationServicesDesc {
+    return Intl.message(
+      'accommodationServicesDesc',
+      name: 'accommodationServicesDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `comingSoon`
+  String get comingSoon {
+    return Intl.message('comingSoon', name: 'comingSoon', desc: '', args: []);
+  }
+
+  /// `logout`
+  String get logout {
+    return Intl.message('logout', name: 'logout', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -5,7 +5,7 @@ import 'package:sa3dny/features/auth/presentation/views/widgets/custom_logo_widg
 import 'package:sa3dny/features/auth/presentation/views/widgets/custom_text_field.dart';
 import 'package:sa3dny/generated/l10n.dart';
 import 'package:sa3dny/core/utils/app_validators.dart';
-import 'package:sa3dny/core/widgets/language_switcher_widget.dart';
+
 
 class RegisterViewBody extends StatefulWidget {
   const RegisterViewBody({super.key});
@@ -43,12 +43,11 @@ class _RegisterViewBodyState extends State<RegisterViewBody> {
           child: Column(
             children: [
               const SizedBox(height: 10),
-              const LanguageSwitcherWidget(),
+              // const LanguageSwitcherWidget(),
               const SizedBox(height: 10),
               const CustomLogoWidget(height: 120),
               const SizedBox(height: 20),
 
-              /// Full Name: يمنع الأرقام ويحدد 50 حرف كحد أقصى
               CustomTextField(
                 hintText: S.of(context).fullName,
                 inputFormatters: [
@@ -61,7 +60,6 @@ class _RegisterViewBodyState extends State<RegisterViewBody> {
               ),
               const SizedBox(height: 16),
 
-              /// Phone: يقبل أرقام فقط ويحدد 11 رقم بالضبط
               CustomTextField(
                 hintText: S.of(context).phone,
                 keyboardType: TextInputType.phone,

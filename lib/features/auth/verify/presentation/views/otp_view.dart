@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:sa3dny/core/widgets/custom_back_button.dart';
-import 'package:sa3dny/core/widgets/language_switcher_widget.dart';
 import 'package:sa3dny/features/auth/verify/presentation/widgets/otp_view_body.dart';
 
 class OtpView extends StatelessWidget {
@@ -21,7 +20,7 @@ class OtpView extends StatelessWidget {
         actions: const [
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-            child: LanguageSwitcherWidget(),
+            // child: LanguageSwitcherWidget(),
           ),
         ],
       ),

@@ -105,6 +105,29 @@ class MessageLookup extends MessageLookupByLibrary {
       "يجب أن تكون كلمة المرور الجديدة فريدة عن الكلمات المستخدمة سابقاً.",
     ),
     "resetPassword": MessageLookupByLibrary.simpleMessage("إعادة تعيين كلمة المرور"),
+    "homeServices": MessageLookupByLibrary.simpleMessage("خدمات المنزل"),
+    "educationalServices": MessageLookupByLibrary.simpleMessage("خدمات التعليم"),
+    "healthServices": MessageLookupByLibrary.simpleMessage("خدمات الصحة"),
+    "accommodationServices": MessageLookupByLibrary.simpleMessage("خدمات الإقامة"),
+    "services": MessageLookupByLibrary.simpleMessage("الخدمات"),
+    "points": MessageLookupByLibrary.simpleMessage("النقاط"),
+    "settings": MessageLookupByLibrary.simpleMessage("الإعدادات"),
+    "language": MessageLookupByLibrary.simpleMessage("اللغة"),
+    "homeServicesDesc": MessageLookupByLibrary.simpleMessage(
+      "اكتشف مجموعة متنوعة من الخدمات المنزلية المصممة لتلبية احتياجاتك اليومية.",
+    ),
+    "educationalServicesDesc": MessageLookupByLibrary.simpleMessage(
+      "استفد من خدمات التعليم المتنوعة التي نقدمها لتعزيز مهاراتك ومعرفتك.",
+    ),
+    "healthServicesDesc": MessageLookupByLibrary.simpleMessage(
+      "احصل على خدمات الصحة الشاملة التي تهتم بصحتك ورفاهيتك.",
+    ),
+    "accommodationServicesDesc": MessageLookupByLibrary.simpleMessage(
+      "استفد من خدمات الإقامة المتنوعة التي نقدمها لتلبية احتياجاتك السكنية.",
+    ),
+    "comingSoon": MessageLookupByLibrary.simpleMessage("قريباً"),
+    "logout": MessageLookupByLibrary.simpleMessage("تسجيل الخروج"),
+
     
 
   };

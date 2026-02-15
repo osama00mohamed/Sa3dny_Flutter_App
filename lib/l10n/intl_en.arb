@@ -41,5 +41,25 @@
   "resetPassword": "Reset Password",
   "passwordChangedTitle": "Password Changed!",
   "passwordChangedDescription": "Your password has been changed successfully.",
-  "backToLogin": "Back to Login"
+  "backToLogin": "Back to Login",
+  "homeServices": "Home Services",
+  "educationalServices": "Educational Services",
+  "healthServices": "Health Services",
+  "accommodationServices": "Accommodation Services",
+  "services": "Services",
+  "points": "Points",
+  "settings": "Settings",
+  "language": "Language",
+  "homeServices": "Home Services",
+  "homeServicesDesc": "Comprehensive home maintenance and cleaning services at your fingertips.",
+  "educationalServices": "Educational Services",
+  "educationalServicesDesc": "Academic support and resources for all students and levels.",
+  "healthServices": "Health Services",
+  "healthServicesDesc": "Healthcare, clinic booking, and medical consultations.",
+  "accommodationServices": "Accommodation Services",
+  "accommodationServicesDesc": "Find student or family housing with ease and comfort.",
+  "comingSoon": "Coming Soon",
+  "logout": "Logout"
+  
+  
 }
