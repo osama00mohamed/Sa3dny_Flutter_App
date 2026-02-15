@@ -41,6 +41,23 @@
   "resetPassword": "إعادة تعيين كلمة المرور",
   "passwordChangedTitle": "تم تغيير كلمة المرور!",
   "passwordChangedDescription": "لقد تم تغيير كلمة مرورك بنجاح.",
-  "backToLogin": "العودة لتسجيل الدخول"
+  "backToLogin": "العودة لتسجيل الدخول",
+  "homeServices": "خدمات المنزل",
+  "educationalServices": "الخدمات التعليمية",
+  "healthServices": "الخدمات الصحية",
+  "accommodationServices": "خدمات التسكين",
+  "services": "الخدمات",
+  "points": "النقاط",
+  "settings": "الإعدادات",
+  "language": "اللغة",
+  "homeServicesDesc": "خدمات صيانة وتجهيزات منزلية شاملة بضغطة زر.",
+  "educationalServices": "خدمات تعليمية",
+  "educationalServicesDesc": "منصة تعليمية متكاملة تساعد الطلاب على الوصول لنخبة من المعلمين.",
+  "healthServices": "خدمات صحية",
+  "healthServicesDesc": "رعاية طبية منزلية وحجز عيادات واستشارات لضمان سلامتك.",
+  "accommodationServices": "خدمات الإسكان",
+  "accommodationServicesDesc": "نساعدك في إيجاد السكن المناسب لك سواء كان سكن طلابي أو عائلي.",
+  "comingSoon": "قريباً",
+  "logout": "تسجيل الخروج"
 
 }

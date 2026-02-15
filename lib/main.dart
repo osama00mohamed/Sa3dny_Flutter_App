@@ -22,7 +22,6 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      // اللغة من الـ Provider
       locale: Provider.of<LocaleProvider>(context).locale,
       localizationsDelegates: const [
         S.delegate,

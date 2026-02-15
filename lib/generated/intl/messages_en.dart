@@ -94,6 +94,20 @@ class MessageLookup extends MessageLookupByLibrary {
   "passwordChangedTitle": MessageLookupByLibrary.simpleMessage("Password Changed!"),
   "passwordChangedDescription": MessageLookupByLibrary.simpleMessage("Your password has been changed successfully."),
   "backToLogin": MessageLookupByLibrary.simpleMessage("Back to Login"),
+  "homeServices": MessageLookupByLibrary.simpleMessage("Home Services"),
+  "educationalServices": MessageLookupByLibrary.simpleMessage("Educational Services"),
+  "healthServices": MessageLookupByLibrary.simpleMessage("Health Services"),
+  "accommodationServices": MessageLookupByLibrary.simpleMessage("Accommodation Services"),
+  "services": MessageLookupByLibrary.simpleMessage("Services"),
+  "points": MessageLookupByLibrary.simpleMessage("Points"),
+  "settings": MessageLookupByLibrary.simpleMessage("Settings"),
+  "language": MessageLookupByLibrary.simpleMessage("Language"),
+  "homeServicesDesc": MessageLookupByLibrary.simpleMessage("Find a variety of home services to make your life easier."),
+  "educationalServicesDesc": MessageLookupByLibrary.simpleMessage("Access educational resources and support for students of all ages."),
+  "healthServicesDesc": MessageLookupByLibrary.simpleMessage("Discover health services and resources to keep you and your family healthy."),
+  "accommodationServicesDesc": MessageLookupByLibrary.simpleMessage("Explore accommodation options and services to find the perfect place to stay."),
+  "comingSoon": MessageLookupByLibrary.simpleMessage("Coming Soon"),
+  "logout": MessageLookupByLibrary.simpleMessage("Logout"),
 
   
 };

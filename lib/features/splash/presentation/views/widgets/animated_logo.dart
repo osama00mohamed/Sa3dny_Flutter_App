@@ -19,7 +19,7 @@ class _AnimatedLogoState extends State<AnimatedLogo>
 
     controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 2000), 
+      duration: const Duration(milliseconds: 3000), 
     );
 
     scaleAnimation = Tween<double>(begin: 0.5, end: 1.0).animate(

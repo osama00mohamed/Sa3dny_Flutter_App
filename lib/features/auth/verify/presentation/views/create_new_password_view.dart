@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:sa3dny/core/widgets/custom_back_button.dart';
-import 'package:sa3dny/core/widgets/language_switcher_widget.dart';
 import 'package:sa3dny/features/auth/presentation/views/widgets/custom_button.dart';
 import 'package:sa3dny/features/auth/presentation/views/widgets/custom_text_field.dart';
 import 'package:sa3dny/features/auth/verify/presentation/views/password_changed_view.dart';
@@ -29,15 +28,15 @@ class _CreateNewPasswordViewState extends State<CreateNewPasswordView> {
         backgroundColor: Colors.white,
         elevation: 0,
         leading: const Padding(
-          padding: EdgeInsets.all(8.0),
+          padding: EdgeInsets.only(left: 12.0, top: 8.0, bottom: 8.0),
           child: CustomBackButton(),
         ),
-        actions: const [
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-            child: LanguageSwitcherWidget(),
-          ),
-        ],
+        // actions: const [
+        //   Padding(
+        //     padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+        //     child: LanguageSwitcherWidget(),
+        //   ),
+        // ],
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24.0),

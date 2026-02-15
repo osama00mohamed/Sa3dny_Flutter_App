@@ -3,11 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:sa3dny/features/auth/presentation/views/widgets/custom_button.dart';
 import 'package:sa3dny/features/auth/presentation/views/widgets/custom_logo_widget.dart';
 import 'package:sa3dny/features/auth/presentation/views/widgets/custom_text_field.dart';
+import 'package:sa3dny/features/home/presentation/views/home_view.dart';
 import 'package:sa3dny/generated/l10n.dart';
 import 'package:sa3dny/core/utils/app_validators.dart';
 import 'package:sa3dny/core/widgets/language_switcher_widget.dart';
 import 'dont_have_an_account_widget.dart';
-import 'forgot_password_view.dart'; 
+import 'forgot_password_view.dart';
 
 class LoginViewBody extends StatefulWidget {
   const LoginViewBody({super.key});
@@ -33,7 +34,6 @@ class _LoginViewBodyState extends State<LoginViewBody> {
             children: [
               const SizedBox(height: 10),
 
-              
               const LanguageSwitcherWidget(),
 
               const SizedBox(height: 10),
@@ -44,9 +44,10 @@ class _LoginViewBodyState extends State<LoginViewBody> {
 
               CustomTextField(
                 hintText: S.of(context).email,
-                validator: (value) =>
-                    AppValidators.validateEmail(
-                        value, S.of(context).thisIsRequired),
+                validator: (value) => AppValidators.validateEmail(
+                  value,
+                  S.of(context).thisIsRequired,
+                ),
                 onSaved: (value) => email = value,
               ),
               const SizedBox(height: 16),
@@ -55,8 +56,7 @@ class _LoginViewBodyState extends State<LoginViewBody> {
                 hintText: S.of(context).password,
                 obscureText: isObscure,
                 suffixIcon: IconButton(
-                  onPressed: () =>
-                      setState(() => isObscure = !isObscure),
+                  onPressed: () => setState(() => isObscure = !isObscure),
                   icon: Icon(
                     isObscure
                         ? Icons.visibility_outlined
@@ -64,9 +64,10 @@ class _LoginViewBodyState extends State<LoginViewBody> {
                     color: Colors.grey,
                   ),
                 ),
-                validator: (value) =>
-                    AppValidators.validatePassword(
-                        value, S.of(context).thisIsRequired),
+                validator: (value) => AppValidators.validatePassword(
+                  value,
+                  S.of(context).thisIsRequired,
+                ),
                 onSaved: (value) => password = value,
               ),
 
@@ -101,7 +102,13 @@ class _LoginViewBodyState extends State<LoginViewBody> {
                 onPressed: () {
                   if (formKey.currentState!.validate()) {
                     formKey.currentState!.save();
-                    debugPrint("Login: $email");
+
+                    debugPrint("Login success: $email");
+
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(builder: (context) => const HomeView()),
+                    );
                   }
                 },
               ),
@@ -126,9 +133,10 @@ class _LoginViewBodyState extends State<LoginViewBody> {
           TypewriterAnimatedText(
             S.of(context).welcome,
             textStyle: const TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF007052)),
+              fontSize: 28,
+              fontWeight: FontWeight.bold,
+              color: Color(0xFF007052),
+            ),
             speed: const Duration(milliseconds: 80),
           ),
         ],

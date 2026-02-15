@@ -35,3 +35,8 @@ flutter:
   assets:
     - assets/icons/Green_logo.PNG
     - assets/icons/White_logo.PNG
+    - assets/icons/home.png
+    - assets/icons/education.png
+    - assets/icons/housing.png
+    - assets/icons/medical.png
+    
