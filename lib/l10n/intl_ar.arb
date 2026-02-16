@@ -58,6 +58,17 @@
   "accommodationServices": "خدمات الإسكان",
   "accommodationServicesDesc": "نساعدك في إيجاد السكن المناسب لك سواء كان سكن طلابي أو عائلي.",
   "comingSoon": "قريباً",
-  "logout": "تسجيل الخروج"
+  "logout": "تسجيل الخروج",
+  "loading": "جار التحميل...",
+  "Ok": "حسناً",
+  "error": "حدث خطأ",
+  "errorOccurred": "حدث خطأ ما",
+  "success": "نجاح",
+  "role": "الدور",
+  "invalidCredentialsError": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+  "noInternetError": "فشل الاتصال، تحقق من الإنترنت",
+  "generalError": "حدث خطأ ما، حاول مرة أخرى",
+  "accountAlreadyExists": "يوجد حساب بهذا البريد الإلكتروني بالفعل",
+  "successLoginNow": "تم بنجاح، قم بتسجيل الدخول الآن"
 
 }

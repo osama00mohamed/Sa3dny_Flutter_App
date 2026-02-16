@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sa3dny/generated/l10n.dart';
 import 'package:sa3dny/core/widgets/language_switcher_widget.dart';
+import 'package:sa3dny/core/utils/token_storage.dart';
 
 class SettingsViewBody extends StatelessWidget {
   const SettingsViewBody({super.key});
@@ -12,14 +13,11 @@ class SettingsViewBody extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // عنوان الصفحة مترجم (الإعدادات / Settings)
           Text(
             S.of(context).settings,
             style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 25),
-
-          // حاوية تغيير اللغة
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
@@ -36,7 +34,6 @@ class SettingsViewBody extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // نص توضيحي مترجم (تغيير اللغة / Change Language)
                 Text(
                   S.of(context).language, 
                   style: const TextStyle(
@@ -46,16 +43,11 @@ class SettingsViewBody extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 20),
-
-                // استدعاء الـ Widget الخاص بك (المفترض أنه يدعم الترجمة داخلياً)
                 const LanguageSwitcherWidget(),
               ],
             ),
           ),
-
           const SizedBox(height: 25),
-
-          // زر تسجيل الخروج مترجم (تسجيل الخروج / Logout)
           ElevatedButton.icon(
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.red.shade50,
@@ -67,10 +59,15 @@ class SettingsViewBody extends StatelessWidget {
                 side: BorderSide(color: Colors.red.shade100),
               ),
             ),
-            onPressed: () => Navigator.pushReplacementNamed(context, '/login'),
+            onPressed: () async {
+              await TokenStorage.clear();
+              if (context.mounted) {
+                Navigator.pushNamedAndRemoveUntil(context, '/login', (route) => false);
+              }
+            },
             icon: const Icon(Icons.logout_rounded),
             label: Text(
-              S.of(context).logout, // مفتاح الترجمة الخاص بتسجيل الخروج
+              S.of(context).logout,
               style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
             ),
           ),

@@ -59,7 +59,17 @@
   "accommodationServices": "Accommodation Services",
   "accommodationServicesDesc": "Find student or family housing with ease and comfort.",
   "comingSoon": "Coming Soon",
-  "logout": "Logout"
+  "logout": "Logout",
+  "loading": "Loading...",
+  "Ok": "OK",
+  "error": "Error occurred",
+  "success": "Success",
+  "role": "Role",
+  "invalidCredentialsError": "Incorrect email or password",
+  "noInternetError": "Connection failed, check your internet",
+  "generalError": "Something went wrong, try again",
+  "accountAlreadyExists": "An account with this email already exists",
+  "successLoginNow": "Success, Login now"
   
   
 }

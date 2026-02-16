@@ -127,6 +127,26 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "comingSoon": MessageLookupByLibrary.simpleMessage("قريباً"),
     "logout": MessageLookupByLibrary.simpleMessage("تسجيل الخروج"),
+    "ok": MessageLookupByLibrary.simpleMessage("حسناً"),
+    "error": MessageLookupByLibrary.simpleMessage("خطأ"),
+    "loading": MessageLookupByLibrary.simpleMessage("جار التحميل..."),
+    "success": MessageLookupByLibrary.simpleMessage("نجاح"),
+    "role": MessageLookupByLibrary.simpleMessage("الدور"),
+    "invalidCredentialsError": MessageLookupByLibrary.simpleMessage(
+      "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+    ),
+    "noInternetError": MessageLookupByLibrary.simpleMessage(
+      "فشل الاتصال، تحقق من الإنترنت",
+    ),
+    "generalError": MessageLookupByLibrary.simpleMessage(
+      "حدث خطأ ما، حاول مرة أخرى",
+    ),
+    "accountAlreadyExists": MessageLookupByLibrary.simpleMessage(
+      "يوجد حساب بهذا البريد الإلكتروني بالفعل",
+    ),
+    "successLoginNow": MessageLookupByLibrary.simpleMessage(
+      "تم بنجاح، قم بتسجيل الدخول الآن",
+    )
 
     
 
