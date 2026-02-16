@@ -1,5 +1,8 @@
 import 'package:animated_text_kit/animated_text_kit.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:sa3dny/core/utils/token_storage.dart';
+import 'package:sa3dny/features/auth/data/auth_service.dart';
 import 'package:sa3dny/features/auth/presentation/views/widgets/custom_button.dart';
 import 'package:sa3dny/features/auth/presentation/views/widgets/custom_logo_widget.dart';
 import 'package:sa3dny/features/auth/presentation/views/widgets/custom_text_field.dart';
@@ -21,6 +24,68 @@ class _LoginViewBodyState extends State<LoginViewBody> {
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   String? email, password;
   bool isObscure = true;
+  bool _isLoading = false;
+
+  void _showErrorSnackBar(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Row(
+          children: [
+            const Icon(Icons.error_outline, color: Colors.white),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                message,
+                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+              ),
+            ),
+          ],
+        ),
+        backgroundColor: Colors.red.shade800,
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        margin: const EdgeInsets.all(16),
+        duration: const Duration(seconds: 3),
+      ),
+    );
+  }
+
+  Future<void> _handleLogin() async {
+    if (!formKey.currentState!.validate()) return;
+    formKey.currentState!.save();
+
+    setState(() => _isLoading = true);
+
+    try {
+
+      final token = await AuthService().login(
+        email: email!.trim(),
+        password: password!,
+      );
+
+      await TokenStorage.saveToken(token);
+
+      if (!mounted) return;
+
+   
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) => const HomeView()),
+      );
+
+    } on DioException catch (_) {
+    
+      if (mounted) {
+        _showErrorSnackBar(S.of(context).invalidCredentialsError);
+      }
+    } catch (_) {
+      if (mounted) {
+        _showErrorSnackBar(S.of(context).invalidCredentialsError);
+      }
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,9 +98,7 @@ class _LoginViewBodyState extends State<LoginViewBody> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 10),
-
               const LanguageSwitcherWidget(),
-
               const SizedBox(height: 10),
               const CustomLogoWidget(),
               const SizedBox(height: 10),
@@ -73,7 +136,6 @@ class _LoginViewBodyState extends State<LoginViewBody> {
 
               const SizedBox(height: 12),
 
-              /// 🔹 Forgot Password Link
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(
@@ -99,18 +161,8 @@ class _LoginViewBodyState extends State<LoginViewBody> {
 
               CustomButton(
                 text: S.of(context).login,
-                onPressed: () {
-                  if (formKey.currentState!.validate()) {
-                    formKey.currentState!.save();
-
-                    debugPrint("Login success: $email");
-
-                    Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(builder: (context) => const HomeView()),
-                    );
-                  }
-                },
+                isLoading: _isLoading,
+                onPressed: _handleLogin,
               ),
 
               const SizedBox(height: 40),

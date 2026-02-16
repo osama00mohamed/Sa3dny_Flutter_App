@@ -583,6 +583,58 @@ class S {
   String get logout {
     return Intl.message('logout', name: 'logout', desc: '', args: []);
   }
+
+  /// `loading`
+  String get loading {
+    return Intl.message('loading', name: 'loading', desc: '', args: []);
+  }
+
+  /// `Ok`
+  String get ok {
+    return Intl.message('ok', name: 'ok', desc: '', args: []);
+  }
+
+  /// `error`
+  String get error {
+    return Intl.message('error', name: 'error', desc: '', args: []);
+  }
+
+  /// `success`
+  String get success {
+    return Intl.message('success', name: 'success', desc: '', args: []);
+  }
+
+  /// `role`
+  String get role {
+    return Intl.message('role', name: 'role', desc: '', args: []);
+  }
+
+  /// `invalidCredentialsError`
+  String get invalidCredentialsError {
+    return Intl.message('invalidCredentialsError', name: 'invalidCredentialsError', desc: '', args: []);
+  }
+
+  /// `noInternetError`
+  String get noInternetError {
+    return Intl.message('noInternetError', name: 'noInternetError', desc: '', args: []);
+  }
+
+  /// `generalError`
+  String get generalError {
+    return Intl.message('generalError', name: 'generalError', desc: '', args: []);
+  }
+
+  /// `accountAlreadyExists`
+  String get accountAlreadyExists {
+    return Intl.message('accountAlreadyExists', name: 'accountAlreadyExists', desc: '', args: []);
+  }
+
+  /// `successLoginNow`
+  String get successLoginNow {
+    return Intl.message('successLoginNow', name: 'successLoginNow', desc: '', args: []);
+  }
+
+
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
