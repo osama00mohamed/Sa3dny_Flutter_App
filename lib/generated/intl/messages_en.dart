@@ -165,5 +165,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "successLoginNow": MessageLookupByLibrary.simpleMessage(
       "Success, Login now",
     ),
+    "wordReport": MessageLookupByLibrary.simpleMessage("Word Report"),
+    "presentation": MessageLookupByLibrary.simpleMessage("Presentation"),
+    "excel": MessageLookupByLibrary.simpleMessage("Excel"),
+    "cvCreation": MessageLookupByLibrary.simpleMessage("CV Creation"),
+    "cleaning": MessageLookupByLibrary.simpleMessage("Cleaning"),
+    "plumbing": MessageLookupByLibrary.simpleMessage("Plumbing"),
+    "electricity": MessageLookupByLibrary.simpleMessage("Electricity"),
+    "carpentry": MessageLookupByLibrary.simpleMessage("Carpentry"),
+    "Booking": MessageLookupByLibrary.simpleMessage("Booking"),
+    "bookNow": MessageLookupByLibrary.simpleMessage("Book Now"),
+
   };
 }

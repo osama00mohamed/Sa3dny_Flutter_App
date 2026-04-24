@@ -69,6 +69,7 @@
   "noInternetError": "فشل الاتصال، تحقق من الإنترنت",
   "generalError": "حدث خطأ ما، حاول مرة أخرى",
   "accountAlreadyExists": "يوجد حساب بهذا البريد الإلكتروني بالفعل",
-  "successLoginNow": "تم بنجاح، قم بتسجيل الدخول الآن"
+  "successLoginNow": "تم بنجاح، قم بتسجيل الدخول الآن",
+  
 
 }

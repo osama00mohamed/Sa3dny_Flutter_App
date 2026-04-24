@@ -1,6 +1,7 @@
 class ApiConstants {
-  static const String baseUrl = "http://10.235.107.136:5109";
-  static const String register = "/api/Auth/register";
-  static const String login = "/api/Auth/login";
-}
+  static const String baseUrl = "https://recite-slander-riverboat.ngrok-free.dev";
+  
+  static const String registerCustomer = "/api/auth/register/customer";
 
+  static const String login = "/api/auth/login";
+}

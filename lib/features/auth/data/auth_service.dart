@@ -1,47 +1,84 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:sa3dny/core/utils/api_constants.dart';
 import 'package:sa3dny/core/utils/dio_client.dart';
-
+import 'package:sa3dny/core/utils/token_storage.dart';
 
 class AuthService {
-  Future<String> register({
-    required String fullName,
+  // ✅ Register Customer
+  Future<Map<String, dynamic>> registerCustomer({
+    required String name,
     required String phone,
-    required String location,
+    required String locationName,
     required String email,
     required String password,
     required String confirmPassword,
-    required String role,
   }) async {
-    final Response res = await DioClient.dio.post(
-      ApiConstants.register,
-      data: {
-        "fullName": fullName,
-        "phone": phone,
-        "location": location,
-        "email": email,
-        "password": password,
-        "confirmPassword": confirmPassword,
-        "role": role, 
-      },
-    );
+    try {
+      final Response res = await DioClient.dio.post(
+        ApiConstants.registerCustomer,
+        data: {
+          "name": name,
+          "phone": phone,
+          "locationName": locationName,
+          "email": email,
+          "password": password,
+          "confirmPassword": confirmPassword,
+        },
+      );
 
-    return res.data.toString();
+      await TokenStorage.saveUserData(
+        token: res.data["token"],
+        role: res.data["role"],
+        name: res.data["name"],
+        email: res.data["email"],
+      );
+
+      return res.data;
+    } on DioException catch (e) {
+      // ✅ بيطبع المشكلة بالظبط
+      debugPrint('=== REGISTER ERROR ===');
+      debugPrint('Status: ${e.response?.statusCode}');
+      debugPrint('Data: ${e.response?.data}');
+      debugPrint('Message: ${e.message}');
+      rethrow;
+    }
   }
 
-  Future<String> login({
+  // ✅ Login
+  Future<Map<String, dynamic>> login({
     required String email,
     required String password,
   }) async {
-    final Response res = await DioClient.dio.post(
-      ApiConstants.login,
-      data: {
-        "email": email,
-        "password": password,
-      },
-    );
+    try {
+      final Response res = await DioClient.dio.post(
+        ApiConstants.login,
+        data: {
+          "email": email,
+          "password": password,
+        },
+      );
 
-    final token = (res.data["token"] as String);
-    return token;
+      await TokenStorage.saveUserData(
+        token: res.data["token"],
+        role: res.data["role"],
+        name: res.data["name"],
+        email: res.data["email"],
+      );
+
+      return res.data;
+    } on DioException catch (e) {
+      // ✅ بيطبع المشكلة بالظبط
+      debugPrint('=== LOGIN ERROR ===');
+      debugPrint('Status: ${e.response?.statusCode}');
+      debugPrint('Data: ${e.response?.data}');
+      debugPrint('Message: ${e.message}');
+      rethrow;
+    }
+  }
+
+  // ✅ Logout
+  Future<void> logout() async {
+    await TokenStorage.clear();
   }
 }

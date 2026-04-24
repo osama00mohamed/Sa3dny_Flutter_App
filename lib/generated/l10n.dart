@@ -611,30 +611,108 @@ class S {
 
   /// `invalidCredentialsError`
   String get invalidCredentialsError {
-    return Intl.message('invalidCredentialsError', name: 'invalidCredentialsError', desc: '', args: []);
+    return Intl.message(
+      'invalidCredentialsError',
+      name: 'invalidCredentialsError',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `noInternetError`
   String get noInternetError {
-    return Intl.message('noInternetError', name: 'noInternetError', desc: '', args: []);
+    return Intl.message(
+      'noInternetError',
+      name: 'noInternetError',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `generalError`
   String get generalError {
-    return Intl.message('generalError', name: 'generalError', desc: '', args: []);
+    return Intl.message(
+      'generalError',
+      name: 'generalError',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `accountAlreadyExists`
   String get accountAlreadyExists {
-    return Intl.message('accountAlreadyExists', name: 'accountAlreadyExists', desc: '', args: []);
+    return Intl.message(
+      'accountAlreadyExists',
+      name: 'accountAlreadyExists',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `successLoginNow`
   String get successLoginNow {
-    return Intl.message('successLoginNow', name: 'successLoginNow', desc: '', args: []);
+    return Intl.message(
+      'successLoginNow',
+      name: 'successLoginNow',
+      desc: '',
+      args: [],
+    );
   }
 
+  /// `wordReport`
+  String get wordReport {
+    return Intl.message('wordReport', name: 'wordReport', desc: '', args: []);
+  }
 
+  /// `presentation`
+  String get presentation {
+    return Intl.message(
+      'presentation',
+      name: 'presentation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `excel`
+  String get excel {
+    return Intl.message('excel', name: 'excel', desc: '', args: []);
+  }
+
+  /// `cvCreation`
+  String get cvCreation {
+    return Intl.message('cvCreation', name: 'cvCreation', desc: '', args: []);
+  }
+
+  /// `cleaning`
+  String get cleaning {
+    return Intl.message('cleaning', name: 'cleaning', desc: '', args: []);
+  }
+
+  /// `plumbing`
+  String get plumbing {
+    return Intl.message('plumbing', name: 'plumbing', desc: '', args: []);
+  }
+
+  /// `electricity`
+  String get electricity {
+    return Intl.message('electricity', name: 'electricity', desc: '', args: []);
+  }
+
+  /// `carpentry`
+  String get carpentry {
+    return Intl.message('carpentry', name: 'carpentry', desc: '', args: []);
+  }
+
+  /// `Booking`
+  String get Booking {
+    return Intl.message('Booking', name: 'Booking', desc: '', args: []);
+  }
+
+  /// `bookNow`
+  String get bookNow {
+    return Intl.message('bookNow', name: 'bookNow', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -23,7 +23,6 @@ class _RegisterViewBodyState extends State<RegisterViewBody> {
   bool isObscure = true;
   bool isConfirmObscure = true;
   bool _isLoading = false;
-  String role = "User";
 
   void _showCustomSnackBar(String message, {bool isError = true}) {
     ScaffoldMessenger.of(context).showSnackBar(
@@ -53,25 +52,25 @@ class _RegisterViewBodyState extends State<RegisterViewBody> {
   }
 
   Future<void> _handleRegister() async {
+    
     if (!formKey.currentState!.validate()) return;
     formKey.currentState!.save();
 
     setState(() => _isLoading = true);
 
     try {
-      await AuthService().register(
-        fullName: name!.trim(),
+      // ✅ selectedArea دلوقتي هو الاسم الإنجليزي مباشرة
+      await AuthService().registerCustomer(
+        name: name!.trim(),
         phone: phone!.trim(),
-        location: selectedArea!,
+        locationName: selectedArea!,
         email: email!.trim(),
         password: password!,
         confirmPassword: password!,
-        role: role,
       );
 
       if (!mounted) return;
 
-      // رسالة النجاح مترجمة بناءً على اختيارك
       _showCustomSnackBar(S.of(context).successLoginNow, isError: false);
 
       Future.delayed(const Duration(seconds: 1), () {
@@ -80,16 +79,16 @@ class _RegisterViewBodyState extends State<RegisterViewBody> {
 
     } on DioException catch (e) {
       String errorMessage;
-      if (e.type == DioExceptionType.connectionError || e.type == DioExceptionType.connectionTimeout) {
+      if (e.type == DioExceptionType.connectionError ||
+          e.type == DioExceptionType.connectionTimeout) {
         errorMessage = S.of(context).noInternetError;
       } else if (e.response?.statusCode == 409) {
         errorMessage = S.of(context).accountAlreadyExists;
       } else {
         errorMessage = S.of(context).invalidCredentialsError;
       }
-      
       if (!mounted) return;
-      _showErrorSnackBar(errorMessage);
+      _showCustomSnackBar(errorMessage);
     } catch (e) {
       if (!mounted) return;
       _showCustomSnackBar(S.of(context).generalError);
@@ -98,22 +97,18 @@ class _RegisterViewBodyState extends State<RegisterViewBody> {
     }
   }
 
-  // دالة مساعدة لعرض أخطاء SnackBar
-  void _showErrorSnackBar(String message) {
-    _showCustomSnackBar(message, isError: true);
-  }
-
   @override
   Widget build(BuildContext context) {
+    // ✅ الـ id بقى هو نفسه الاسم الإنجليزي اللي الـ API بيتوقعه
     final List<Map<String, String>> areas = [
-      {'id': 'ferial', 'name': S.of(context).ferial},
-      {'id': 'masnaa', 'name': S.of(context).mousna3Sayed},
-      {'id': 'gov_street', 'name': S.of(context).governorateStreet},
-      {'id': 'libraries', 'name': S.of(context).libraries},
-      {'id': 'asmaa_square', 'name': S.of(context).asmaaAllahSquare},
-      {'id': 'station', 'name': S.of(context).station},
-      {'id': 'fateh', 'name': S.of(context).fateh},
-      {'id': 'hamraa', 'name': S.of(context).hamraa},
+      {'id': 'Ferial', 'name': S.of(context).ferial},
+      {'id': 'Mousna3 Sayed', 'name': S.of(context).mousna3Sayed},
+      {'id': 'Governorate Street', 'name': S.of(context).governorateStreet},
+      {'id': 'Libraries', 'name': S.of(context).libraries},
+      {'id': 'Asmaa Allah Square', 'name': S.of(context).asmaaAllahSquare},
+      {'id': 'Station', 'name': S.of(context).station},
+      {'id': 'Fateh', 'name': S.of(context).fateh},
+      {'id': 'Hamraa', 'name': S.of(context).hamraa},
     ];
 
     return Padding(
@@ -163,7 +158,7 @@ class _RegisterViewBodyState extends State<RegisterViewBody> {
                 ),
                 items: areas.map((area) {
                   return DropdownMenuItem<String>(
-                    value: area['id'],
+                    value: area['id'], // ✅ الـ value دلوقتي هو الاسم الإنجليزي
                     child: Text(area['name']!),
                   );
                 }).toList(),

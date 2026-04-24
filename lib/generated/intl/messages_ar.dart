@@ -146,7 +146,17 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "successLoginNow": MessageLookupByLibrary.simpleMessage(
       "تم بنجاح، قم بتسجيل الدخول الآن",
-    )
+    ),
+    "wordReport": MessageLookupByLibrary.simpleMessage("تقرير وورد"),
+    "presentation": MessageLookupByLibrary.simpleMessage("عرض تقديمي"),
+    "excel": MessageLookupByLibrary.simpleMessage("إكسل"),
+    "cvCreation": MessageLookupByLibrary.simpleMessage("إنشاء سيرة ذاتية"),
+    "cleaning": MessageLookupByLibrary.simpleMessage("التنظيف"),
+    "plumbing": MessageLookupByLibrary.simpleMessage("السباكة"),
+    "electricity": MessageLookupByLibrary.simpleMessage("الكهرباء"),
+    "carpentry": MessageLookupByLibrary.simpleMessage("النجارة"),
+    "Booking": MessageLookupByLibrary.simpleMessage("الحجز"),
+    "bookNow": MessageLookupByLibrary.simpleMessage("احجز الآن"),
 
     
 

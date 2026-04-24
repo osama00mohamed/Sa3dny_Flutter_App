@@ -57,24 +57,28 @@ class _LoginViewBodyState extends State<LoginViewBody> {
     setState(() => _isLoading = true);
 
     try {
-
-      final token = await AuthService().login(
+      // ✅ بيرجع Map فيها token و role و name و email
+      final data = await AuthService().login(
         email: email!.trim(),
         password: password!,
       );
 
-      await TokenStorage.saveToken(token);
+      // ✅ saveUserData بدل saveToken
+      await TokenStorage.saveUserData(
+        token: data["token"],
+        role: data["role"],
+        name: data["name"],
+        email: data["email"],
+      );
 
       if (!mounted) return;
 
-   
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (_) => const HomeView()),
       );
 
     } on DioException catch (_) {
-    
       if (mounted) {
         _showErrorSnackBar(S.of(context).invalidCredentialsError);
       }

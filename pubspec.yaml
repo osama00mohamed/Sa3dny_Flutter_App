@@ -19,6 +19,7 @@ dependencies:
   google_fonts: ^8.0.1
   dio: ^5.9.1
   flutter_secure_storage: ^10.0.0
+  video_player: ^2.11.1
 
 dev_dependencies:
   flutter_test:
@@ -41,4 +42,18 @@ flutter:
     - assets/icons/education.png
     - assets/icons/housing.png
     - assets/icons/medical.png
+
+    - assets/images/carpenter.png
+    - assets/images/electricity.png
+    - assets/images/cv.png
+    - assets/images/cleaning.png
+    - assets/images/excel.png
+    - assets/images/word.png
+    - assets/images/plumbing.png
+    - assets/images/presentation.png
+    
+
+    - assets/video/edu.mp4
+    - assets/video/med.mp4
+    - assets/video/homeV.mp4
     
