@@ -713,6 +713,316 @@ class S {
   String get bookNow {
     return Intl.message('bookNow', name: 'bookNow', desc: '', args: []);
   }
+
+  /// `sentSuccessfully`
+  String get sentSuccessfully {
+    return Intl.message(
+      'sentSuccessfully',
+      name: 'sentSuccessfully',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `requestFailed`
+  String get requestFailed {
+    return Intl.message(
+      'requestFailed',
+      name: 'requestFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `requestService`
+  String get requestService {
+    return Intl.message(
+      'requestService',
+      name: 'requestService',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `description`
+  String get description {
+    return Intl.message('description', name: 'description', desc: '', args: []);
+  }
+
+  /// `whatServiceDoYouNeed`
+  String get whatServiceDoYouNeed {
+    return Intl.message(
+      'whatServiceDoYouNeed',
+      name: 'whatServiceDoYouNeed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `enterDescription`
+  String get enterDescription {
+    return Intl.message(
+      'enterDescription',
+      name: 'enterDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `enterAddress`
+  String get enterAddress {
+    return Intl.message(
+      'enterAddress',
+      name: 'enterAddress',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `enterPhone`
+  String get enterPhone {
+    return Intl.message('enterPhone', name: 'enterPhone', desc: '', args: []);
+  }
+
+  /// `whereIsTheServiceLocation`
+  String get whereIsTheServiceLocation {
+    return Intl.message(
+      'whereIsTheServiceLocation',
+      name: 'whereIsTheServiceLocation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `address`
+  String get address {
+    return Intl.message('address', name: 'address', desc: '', args: []);
+  }
+
+  /// `whatDoYouNeedExactly`
+  String get whatDoYouNeedExactly {
+    return Intl.message(
+      'whatDoYouNeedExactly',
+      name: 'whatDoYouNeedExactly',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `selectedService`
+  String get selectedService {
+    return Intl.message(
+      'selectedService',
+      name: 'selectedService',
+      desc: '',
+      args: [],
+    );
+  }
+
+  ///`phoneNumber`
+  String get phoneNumber {
+    return Intl.message('phoneNumber', name: 'phoneNumber', desc: '', args: []);
+  }
+
+  /// `confirmRequest`
+  String get confirmRequest {
+    return Intl.message(
+      'confirmRequest',
+      name: 'confirmRequest',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `numberToContactYou`
+  String get numberToContactYou {
+    return Intl.message(
+      'numberToContactYou',
+      name: 'numberToContactYou',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `personal_info`
+  String get personal_info {
+    return Intl.message(
+      'personal_info',
+      name: 'personal_info',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `name`
+  String get name {
+    return Intl.message('name', name: 'name', desc: '', args: []);
+  }
+
+  /// `price`
+  String get price {
+    return Intl.message('price', name: 'price', desc: '', args: []);
+  }
+
+  /// `payment_success`
+  String get payment_success {
+    return Intl.message(
+      'payment_success',
+      name: 'payment_success',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `chat_with_provider`
+  String get chat_with_provider {
+    return Intl.message(
+      'chat_with_provider',
+      name: 'chat_with_provider',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `languageCode`
+  String get languageCode {
+    return Intl.message(
+      'languageCode',
+      name: 'languageCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+ /// `Offer accepted successfully`
+  String get offer_accepted_success {
+    return Intl.message('Offer accepted successfully', name: 'offer_accepted_success', desc: '', args: []);
+  }
+
+  /// `Error accepting offer`
+  String get error_accepting_offer {
+    return Intl.message('Error accepting offer', name: 'error_accepting_offer', desc: '', args: []);
+  }
+
+  /// `Accept Offer`
+  String get accept_offer {
+    return Intl.message('Accept Offer', name: 'accept_offer', desc: '', args: []);
+  }
+
+  /// `Open Chat`
+  String get open_chat {
+    return Intl.message('Open Chat', name: 'open_chat', desc: '', args: []);
+  }
+
+  /// `Confirm Offer`
+  String get confirm_offer_title {
+    return Intl.message('Confirm Offer', name: 'confirm_offer_title', desc: '', args: []);
+  }
+
+  /// `Do you agree to the offer for`
+  String get confirm_offer_msg {
+    return Intl.message('Do you agree to the offer for', name: 'confirm_offer_msg', desc: '', args: []);
+  }
+
+  /// `New Offer`
+  String get new_offer {
+    return Intl.message('New Offer', name: 'new_offer', desc: '', args: []);
+  }
+
+  /// `Approved`
+  String get approved {
+    return Intl.message('Approved', name: 'approved', desc: '', args: []);
+  }
+
+  /// `Paid`
+  String get paid {
+    return Intl.message('Paid', name: 'paid', desc: '', args: []);
+  }
+
+  /// `Pending`
+  String get pending {
+    return Intl.message('Pending', name: 'pending', desc: '', args: []);
+  }
+
+  /// `Connected`
+  String get connected {
+    return Intl.message('Connected', name: 'connected', desc: '', args: []);
+  }
+
+  /// `Awaiting Payment`
+  String get awaiting_payment {
+    return Intl.message('Awaiting Payment', name: 'awaiting_payment', desc: '', args: []);
+  }
+
+  /// `No messages yet, start chatting!`
+  String get no_messages_yet {
+    return Intl.message('No messages yet, start chatting!', name: 'no_messages_yet', desc: '', args: []);
+  }
+
+  /// `Chat locked until payment`
+  String get chat_locked_payment {
+    return Intl.message('Chat locked until payment', name: 'chat_locked_payment', desc: '', args: []);
+  }
+
+  /// `Failed to send message`
+  String get send_message_fail {
+    return Intl.message('Failed to send message', name: 'send_message_fail', desc: '', args: []);
+  }
+
+  /// `Payment failed`
+  String get payment_failed {
+    return Intl.message('Payment failed', name: 'payment_failed', desc: '', args: []);
+  }
+
+  /// `Pay to activate chat with the provider`
+  String get must_pay_to_chat {
+    return Intl.message('Pay to activate chat with the provider', name: 'must_pay_to_chat', desc: '', args: []);
+  }
+
+  /// `Type a message...`
+  String get type_message {
+    return Intl.message('Type a message...', name: 'type_message', desc: '', args: []);
+  }
+
+  /// `Chat locked`
+  String get chat_locked {
+    return Intl.message('Chat locked', name: 'chat_locked', desc: '', args: []);
+  }
+
+  /// `Price Offer`
+  String get price_offer {
+    return Intl.message('Price Offer', name: 'price_offer', desc: '', args: []);
+  }
+
+  /// `EGP`
+  String get egp {
+    return Intl.message('EGP', name: 'egp', desc: '', args: []);
+  }
+
+  /// `No requests found`
+  String get no_requests_found {
+    return Intl.message('No requests found', name: 'no_requests_found', desc: '', args: []);
+  }
+
+  /// `Yes`
+  String get yes {
+    return Intl.message('Yes', name: 'yes', desc: '', args: []);
+  }
+
+  /// `No`
+  String get no {
+    return Intl.message('No', name: 'no', desc: '', args: []);
+  }
+  ///`no_offer_to_accept`
+  String get no_offer_to_accept {
+    return Intl.message('No offer to accept', name: 'no_offer_to_accept', desc: '', args: []);
+  }
+  ///`pay_now`
+  String get pay_now {
+    return Intl.message('Pay Now', name: 'pay_now', desc: '', args: []);
+  }
+  
+
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

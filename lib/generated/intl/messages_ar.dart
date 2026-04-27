@@ -157,8 +157,44 @@ class MessageLookup extends MessageLookupByLibrary {
     "carpentry": MessageLookupByLibrary.simpleMessage("النجارة"),
     "Booking": MessageLookupByLibrary.simpleMessage("الحجز"),
     "bookNow": MessageLookupByLibrary.simpleMessage("احجز الآن"),
-
-    
-
+    "requestService": MessageLookupByLibrary.simpleMessage("طلب خدمة"),
+    "description": MessageLookupByLibrary.simpleMessage("الوصف"),
+    "whatServiceDoYouNeed": MessageLookupByLibrary.simpleMessage(
+      "ما هي الخدمة التي تحتاجها؟",
+    ),
+    "enterDescription": MessageLookupByLibrary.simpleMessage(
+      "أدخل وصفاً موجزاً للخدمة التي تحتاجها.",
+    ),
+    "enterAddress": MessageLookupByLibrary.simpleMessage(
+      "أدخل العنوان حيث تحتاج الخدمة.",
+    ),
+    "enterPhone": MessageLookupByLibrary.simpleMessage(
+      "أدخل رقم هاتفك للاتصال.",
+    ),
+    "whereIsTheServiceLocation": MessageLookupByLibrary.simpleMessage(
+      "أين موقع الخدمة؟",
+    ),
+    "sentSuccessfully": MessageLookupByLibrary.simpleMessage(
+      "تم إرسال طلب الحجز الخاص بك بنجاح!",
+    ),
+    "requestFailed": MessageLookupByLibrary.simpleMessage(
+      "فشل في إرسال طلب الحجز. يرجى المحاولة مرة أخرى.",
+    ),
+    "whatDoYouNeedExactly": MessageLookupByLibrary.simpleMessage(
+      "ماذا تحتاج بالضبط؟",
+    ),
+    "address": MessageLookupByLibrary.simpleMessage("العنوان"),
+    "selectedService": MessageLookupByLibrary.simpleMessage("اختر الخدمة"),
+    "phoneNumber": MessageLookupByLibrary.simpleMessage("رقم الهاتف"),
+    "confirmRequest": MessageLookupByLibrary.simpleMessage("تأكيد الطلب"),
+    "numberToContactYou": MessageLookupByLibrary.simpleMessage("رقم الاتصال"),
+    "personal_info": MessageLookupByLibrary.simpleMessage("المعلومات الشخصية"),
+    "name": MessageLookupByLibrary.simpleMessage("الاسم"),
+    "price": MessageLookupByLibrary.simpleMessage("السعر"),
+    "payment_success": MessageLookupByLibrary.simpleMessage("تم الدفع بنجاح"),
+    "chat_with_provider": MessageLookupByLibrary.simpleMessage("الدردشة مع المزود"),
+    "languageCode": MessageLookupByLibrary.simpleMessage("رمز اللغة"),
+    "no": MessageLookupByLibrary.simpleMessage("لا"),
+    "yes": MessageLookupByLibrary.simpleMessage("نعم"),
   };
 }

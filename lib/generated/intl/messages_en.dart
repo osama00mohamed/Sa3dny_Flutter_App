@@ -175,6 +175,49 @@ class MessageLookup extends MessageLookupByLibrary {
     "carpentry": MessageLookupByLibrary.simpleMessage("Carpentry"),
     "Booking": MessageLookupByLibrary.simpleMessage("Booking"),
     "bookNow": MessageLookupByLibrary.simpleMessage("Book Now"),
+    "sentSuccessfully": MessageLookupByLibrary.simpleMessage(
+      "Your booking request has been sent successfully!",
+    ),
+    "requestFailed": MessageLookupByLibrary.simpleMessage(
+      "Failed to send your booking request. Please try again.",
+    ),
+    "requestService": MessageLookupByLibrary.simpleMessage("Request Service"),
+    "description": MessageLookupByLibrary.simpleMessage("Description"),
+    "whatServiceDoYouNeed": MessageLookupByLibrary.simpleMessage(
+      "What service do you need?",
+    ),
+    "enterDescription": MessageLookupByLibrary.simpleMessage(
+      "Enter a brief description of the service you need.",
+    ),
+    "enterAddress": MessageLookupByLibrary.simpleMessage(
+      "Enter the address where the service is needed.",
+    ),
+    "enterPhone": MessageLookupByLibrary.simpleMessage(
+      "Enter your phone number for contact.",
+    ),
+    "whereIsTheServiceLocation": MessageLookupByLibrary.simpleMessage(
+      "Where is the service location?",
+    ),
+    "whatIsYourPhoneNumber": MessageLookupByLibrary.simpleMessage(
+      "What is your phone number?",
+    ),
+    "address": MessageLookupByLibrary.simpleMessage("Address"),
+    "whatDoYouNeedExactly": MessageLookupByLibrary.simpleMessage(
+      "What do you need exactly?",
+    ),
+    "selectedService": MessageLookupByLibrary.simpleMessage("Select Service"),
+    "phoneNumber": MessageLookupByLibrary.simpleMessage("Phone Number"),
+    "confirmRequest": MessageLookupByLibrary.simpleMessage("Confirm Request"),
+    "numberToContactYou": MessageLookupByLibrary.simpleMessage("Number to Contact You"),
+    "personal_info": MessageLookupByLibrary.simpleMessage("Personal Information"),
+    "name": MessageLookupByLibrary.simpleMessage("Name"),
+    "price": MessageLookupByLibrary.simpleMessage("Price"),
+    "payment_success": MessageLookupByLibrary.simpleMessage("Payment Successful"),
+    "chat_with_provider": MessageLookupByLibrary.simpleMessage("Chat with Provider"),
+    "languageCode": MessageLookupByLibrary.simpleMessage("Language Code"),
+    "no": MessageLookupByLibrary.simpleMessage("No"),
+    "yes": MessageLookupByLibrary.simpleMessage("Yes"),
+
 
   };
 }

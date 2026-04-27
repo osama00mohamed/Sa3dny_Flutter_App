@@ -27,16 +27,17 @@ class AuthService {
         },
       );
 
+      // تمرير الـ userId القادم من السيرفر (تأكد من المسمى في الـ JSON: id أو userId)
       await TokenStorage.saveUserData(
         token: res.data["token"],
         role: res.data["role"],
         name: res.data["name"],
         email: res.data["email"],
+        userId: res.data["id"] ?? res.data["userId"], 
       );
 
       return res.data;
     } on DioException catch (e) {
-      // ✅ بيطبع المشكلة بالظبط
       debugPrint('=== REGISTER ERROR ===');
       debugPrint('Status: ${e.response?.statusCode}');
       debugPrint('Data: ${e.response?.data}');
@@ -59,16 +60,17 @@ class AuthService {
         },
       );
 
+      // تمرير الـ userId القادم من السيرفر عند تسجيل الدخول
       await TokenStorage.saveUserData(
         token: res.data["token"],
         role: res.data["role"],
         name: res.data["name"],
         email: res.data["email"],
+        userId: res.data["id"] ?? res.data["userId"], // التأكد من جلب الـ ID
       );
 
       return res.data;
     } on DioException catch (e) {
-      // ✅ بيطبع المشكلة بالظبط
       debugPrint('=== LOGIN ERROR ===');
       debugPrint('Status: ${e.response?.statusCode}');
       debugPrint('Data: ${e.response?.data}');

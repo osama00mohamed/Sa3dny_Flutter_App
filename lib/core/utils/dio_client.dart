@@ -15,7 +15,6 @@ class DioClient {
     ),
   );
 
-
   static void init() {
     dio.interceptors.add(InterceptorsWrapper(
       onRequest: (options, handler) async {
@@ -26,6 +25,7 @@ class DioClient {
         return handler.next(options);
       },
       onError: (error, handler) {
+        // يمكنك إضافة معالجة عامة للأخطاء هنا (مثل تحويل المستخدم لصفحة Login في حال انتهاء التوكن)
         return handler.next(error);
       },
     ));

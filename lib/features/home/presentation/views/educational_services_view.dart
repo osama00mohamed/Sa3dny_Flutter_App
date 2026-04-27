@@ -20,27 +20,32 @@ class EducationalServicesView extends StatelessWidget {
         crossAxisCount: 1,
         mainAxisSpacing: 20,
         crossAxisSpacing: 20,
-        childAspectRatio: 0.75,
+        childAspectRatio: 0.75, // تناسق الأبعاد ليكون الكارت مريحاً للعين
         children: [
+          // إضافة الـ IDs الخاصة بكل خدمة تعليمية بناءً على الـ Seed Data
           ServiceDetailCard(
             title: S.of(context).wordReport,
             imagePath: 'assets/images/word.png',
             bgColor: Colors.blue,
+            serviceId: "55555555-5555-5555-5555-555555555555",
           ),
           ServiceDetailCard(
             title: S.of(context).presentation,
             imagePath: 'assets/images/presentation.png',
             bgColor: Colors.orange,
+            serviceId: "66666666-6666-6666-6666-666666666666",
           ),
           ServiceDetailCard(
             title: S.of(context).excel,
             imagePath: 'assets/images/excel.png',
             bgColor: Colors.green,
+            serviceId: "77777777-7777-7777-7777-777777777777",
           ),
           ServiceDetailCard(
             title: S.of(context).cvCreation,
             imagePath: 'assets/images/cv.png',
             bgColor: Colors.purple,
+            serviceId: "88888888-8888-8888-8888-888888888888",
           ),
         ],
       ),

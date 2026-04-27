@@ -57,18 +57,28 @@ class _LoginViewBodyState extends State<LoginViewBody> {
     setState(() => _isLoading = true);
 
     try {
-      // ✅ بيرجع Map فيها token و role و name و email
       final data = await AuthService().login(
         email: email!.trim(),
         password: password!,
       );
 
-      // ✅ saveUserData بدل saveToken
+      // ✅ طباعة الداتا كاملة للتأكد من المسميات
+      debugPrint("🔍 Full Server Response: $data");
+
+      // ✅ التقاط الـ Identity ID (UserId) لضمان عدم حدوث 404 في الـ GET
+      final String capturedUserId = (data["userId"] ?? 
+                                     data["id"] ?? 
+                                     data["uId"] ?? 
+                                     data["uid"])?.toString() ?? "";
+
+      debugPrint("🆔 Saved User ID: $capturedUserId");
+
       await TokenStorage.saveUserData(
-        token: data["token"],
-        role: data["role"],
-        name: data["name"],
-        email: data["email"],
+        token: data["token"]?.toString() ?? "",
+        role: data["role"]?.toString() ?? "",
+        name: data["name"]?.toString() ?? "",
+        email: data["email"]?.toString() ?? "",
+        userId: capturedUserId, 
       );
 
       if (!mounted) return;
@@ -78,11 +88,12 @@ class _LoginViewBodyState extends State<LoginViewBody> {
         MaterialPageRoute(builder: (_) => const HomeView()),
       );
 
-    } on DioException catch (_) {
+    } on DioException catch (e) {
       if (mounted) {
-        _showErrorSnackBar(S.of(context).invalidCredentialsError);
+        String errorMsg = e.response?.data?['message'] ?? S.of(context).invalidCredentialsError;
+        _showErrorSnackBar(errorMsg);
       }
-    } catch (_) {
+    } catch (e) {
       if (mounted) {
         _showErrorSnackBar(S.of(context).invalidCredentialsError);
       }
