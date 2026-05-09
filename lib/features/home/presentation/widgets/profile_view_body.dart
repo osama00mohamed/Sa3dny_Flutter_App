@@ -1,9 +1,11 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:image_picker/image_picker.dart'; // مكتبة اختيار الصور
+import 'package:image_picker/image_picker.dart';
+import 'package:provider/provider.dart';
+import 'package:sa3dny/core/providers/points_provider.dart';
 import 'package:sa3dny/core/utils/token_storage.dart';
-import 'package:sa3dny/generated/l10n.dart';
 import 'package:sa3dny/core/widgets/language_switcher_widget.dart';
+import 'package:sa3dny/generated/l10n.dart';
 
 class ProfileViewBody extends StatefulWidget {
   const ProfileViewBody({super.key});
@@ -13,206 +15,467 @@ class ProfileViewBody extends StatefulWidget {
 }
 
 class _ProfileViewBodyState extends State<ProfileViewBody> {
-  String name = "";
-  String email = "";
+  String name    = "";
+  String email   = "";
   bool isLoading = true;
-  File? _image; // لتخزين الصورة المختارة
+  File? _image;
+
+  static const _bg      = Color(0xFFF4F6F8);
+  static const _primary = Color(0xFF007052);
 
   @override
   void initState() {
     super.initState();
-    _loadUserData();
+    _loadData();
   }
 
-  Future<void> _loadUserData() async {
-    final savedName = await TokenStorage.getName();
-    final savedEmail = await TokenStorage.getEmail();
-    setState(() {
-      name = savedName ?? "User";
-      email = savedEmail ?? "Email@example.com";
-      isLoading = false;
-    });
-  }
-
-  // ميثود اختيار الصورة من الجهاز
-  Future<void> _pickImage() async {
-    final ImagePicker picker = ImagePicker();
-    final XFile? image = await picker.pickImage(source: ImageSource.gallery);
-    
-    if (image != null) {
+  Future<void> _loadData() async {
+    final n = await TokenStorage.getName();
+    final e = await TokenStorage.getEmail();
+    if (mounted) {
       setState(() {
-        _image = File(image.path);
+        name      = n ?? "User";
+        email     = e ?? "—";
+        isLoading = false;
       });
-      // هنا يمكنك رفع الصورة للـ API لاحقاً
+      context.read<PointsProvider>().fetchPoints();
     }
+  }
+
+  Future<void> _pickImage() async {
+    final p = await ImagePicker().pickImage(source: ImageSource.gallery);
+    if (p != null && mounted) setState(() => _image = File(p.path));
   }
 
   @override
   Widget build(BuildContext context) {
-    if (isLoading) return const Center(child: CircularProgressIndicator(color: Color(0xFF007052)));
+    if (isLoading) {
+      return const Center(child: CircularProgressIndicator(color: _primary));
+    }
+    return ColoredBox(
+      color: _bg,
+      child: SingleChildScrollView(
+        physics: const BouncingScrollPhysics(),
+        child: Column(children: [
+          // ── Header ──────────────────────────────────────────────────────
+          _ProfileHeader(
+            name: name, email: email,
+            image: _image, onEditTap: _pickImage,
+          ),
+          const SizedBox(height: 20),
 
-    return SingleChildScrollView(
-      physics: const BouncingScrollPhysics(),
-      child: Column(
-        children: [
-          _buildHeader(),
-          const SizedBox(height: 25),
-          
-          // قسم المعلومات الشخصية
-          _buildSectionHeader(S.of(context).personal_info),
-          _buildInfoCard(Icons.person_outline, S.of(context).name, name),
-          _buildInfoCard(Icons.email_outlined, S.of(context).email, email),
-          
-          const SizedBox(height: 15),
-          
-          // قسم الإعدادات
-          _buildSectionHeader(S.of(context).settings),
-          
-          // ويدجت تبديل اللغة (استخدام الـ Widget الأصلية لضمان عملها)
+          // ── Points Wallet ────────────────────────────────────────────────
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-            child: Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(15),
-                boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.03), blurRadius: 10)],
-              ),
-              child: const LanguageSwitcherWidget(),
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: _PointsWallet(),
           ),
+          const SizedBox(height: 20),
 
-          // زر تسجيل الخروج
-          _buildActionTile(
-            icon: Icons.logout_rounded,
-            title: S.of(context).logout,
-            color: Colors.red,
-            onTap: () async {
-              await TokenStorage.clear();
-              if (context.mounted) {
-                Navigator.pushNamedAndRemoveUntil(context, '/login', (route) => false);
-              }
-            },
-          ),
-          const SizedBox(height: 40),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildHeader() {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.only(top: 50, bottom: 30), // زيادة الـ Padding العلوي
-      decoration: const BoxDecoration(
-        color: Color(0xFF007052),
-        borderRadius: BorderRadius.only(
-          bottomLeft: Radius.circular(40),
-          bottomRight: Radius.circular(40),
-        ),
-      ),
-      child: Column(
-        children: [
-          Stack(
+          // ── Personal Info ────────────────────────────────────────────────
+          _CardSection(
+            title: S.of(context).personal_info,
             children: [
-              Container(
-                padding: const EdgeInsets.all(4),
-                decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-                child: CircleAvatar(
-                  radius: 55,
-                  backgroundColor: Colors.grey.shade200,
-                  backgroundImage: _image != null 
-                    ? FileImage(_image!) 
-                    : const AssetImage('assets/images/user.png') as ImageProvider,
-                ),
+              _InfoRow(
+                icon: Icons.person_outline_rounded,
+                label: S.of(context).name,
+                value: name,
               ),
-              Positioned(
-                bottom: 0,
-                right: 5,
-                child: GestureDetector(
-                  onTap: _pickImage,
-                  child: const CircleAvatar(
-                    radius: 18,
-                    backgroundColor: Colors.white,
-                    child: Icon(Icons.edit, size: 18, color: Color(0xFF007052)),
-                  ),
-                ),
+              const _RowDivider(),
+              _InfoRow(
+                icon: Icons.email_outlined,
+                label: S.of(context).email,
+                value: email,
               ),
             ],
           ),
-          const SizedBox(height: 15),
+          const SizedBox(height: 14),
+
+          // ── Settings ─────────────────────────────────────────────────────
+          _CardSection(
+            title: S.of(context).settings,
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                child: const LanguageSwitcherWidget(),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+
+          // ── Logout ────────────────────────────────────────────────────────
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Text(
-              name, 
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: _LogoutBtn(onTap: () async {
+              await TokenStorage.clear();
+              if (context.mounted) {
+                Navigator.pushNamedAndRemoveUntil(context, '/login', (_) => false);
+              }
+            }),
+          ),
+          const SizedBox(height: 48),
+        ]),
+      ),
+    );
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// PROFILE HEADER  — light slate top, no heavy gradient
+// ═══════════════════════════════════════════════════════════════════════════
+class _ProfileHeader extends StatelessWidget {
+  final String name, email;
+  final File? image;
+  final VoidCallback onEditTap;
+  const _ProfileHeader({
+    required this.name, required this.email,
+    required this.image, required this.onEditTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.fromLTRB(0, MediaQuery.of(context).padding.top + 20, 0, 28),
+      decoration: const BoxDecoration(
+        color: Color(0xFF1E293B),
+        borderRadius: BorderRadius.vertical(bottom: Radius.circular(30)),
+      ),
+      child: Column(children: [
+        // Avatar with edit button
+        Stack(alignment: Alignment.bottomRight, children: [
+          Container(
+            padding: const EdgeInsets.all(3),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: const Color(0xFF007052), width: 2.5),
+            ),
+            child: CircleAvatar(
+              radius: 50,
+              backgroundColor: const Color(0xFF334155),
+              backgroundImage: image != null
+                  ? FileImage(image!) as ImageProvider
+                  : const AssetImage('assets/images/user.png'),
             ),
           ),
-          const SizedBox(height: 5),
-          Text(
-            email, 
-            style: TextStyle(color: Colors.white.withOpacity(0.8), fontSize: 14),
+          GestureDetector(
+            onTap: onEditTap,
+            child: Container(
+              padding: const EdgeInsets.all(6),
+              decoration: BoxDecoration(
+                color: const Color(0xFF007052),
+                shape: BoxShape.circle,
+                border: Border.all(color: const Color(0xFF1E293B), width: 2),
+              ),
+              child: const Icon(Icons.camera_alt_rounded, color: Colors.white, size: 14),
+            ),
           ),
-        ],
-      ),
+        ]),
+        const SizedBox(height: 14),
+        Text(name,
+            style: const TextStyle(
+                color: Colors.white, fontSize: 19, fontWeight: FontWeight.bold)),
+        const SizedBox(height: 4),
+        Text(email,
+            style: const TextStyle(color: Color(0xFF94A3B8), fontSize: 13)),
+      ]),
     );
   }
+}
 
-  Widget _buildSectionHeader(String title) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
-      child: Align(
-        alignment: AlignmentDirectional.centerStart,
-        child: Text(title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.blueGrey)),
-      ),
-    );
+// ═══════════════════════════════════════════════════════════════════════════
+// POINTS WALLET  — light card, professional, no flowers/gradients
+// ═══════════════════════════════════════════════════════════════════════════
+class _PointsWallet extends StatelessWidget {
+  // Tier config
+  static const _tierData = [
+    {'min': 0,   'max': 49,  'label': 'Bronze', 'icon': Icons.shield_outlined,  'color': Color(0xFF92400E)},
+    {'min': 50,  'max': 99,  'label': 'Silver', 'icon': Icons.shield_rounded,   'color': Color(0xFF475569)},
+    {'min': 100, 'max': 9999,'label': 'Gold',   'icon': Icons.verified_rounded, 'color': Color(0xFFB45309)},
+  ];
+
+  Map<String, dynamic> _tier(int pts) {
+    for (final t in _tierData.reversed) {
+      if (pts >= (t['min'] as int)) return t;
+    }
+    return _tierData.first;
   }
 
-  Widget _buildInfoCard(IconData icon, String label, String value) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(15),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.03), blurRadius: 10, offset: const Offset(0, 5))],
-      ),
-      child: Row(
-        children: [
-          Icon(icon, color: const Color(0xFF007052), size: 28),
-          const SizedBox(width: 15),
-          Expanded( // حل مشكلة الـ Overflow هنا
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(label, style: const TextStyle(color: Colors.grey, fontSize: 11)),
-                Text(
-                  value, 
-                  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Color(0xFF1E232C)),
-                  softWrap: true, // تفعيل النزول لسطر جديد
+  int    _next(int pts)  => pts < 50 ? 50 : pts < 100 ? 100 : 100;
+  double _prog(int pts)  => pts < 50 ? pts / 50 : pts < 100 ? (pts-50)/50 : 1.0;
+  bool   _atMax(int pts) => pts >= 100;
+  String _nextLabel(int pts) => pts < 50 ? 'Silver' : pts < 100 ? 'Gold' : 'Gold';
+
+  @override
+  Widget build(BuildContext context) {
+    return Consumer<PointsProvider>(
+      builder: (_, prov, __) {
+        final pts  = prov.points;
+        final tier = _tier(pts);
+        final col  = tier['color'] as Color;
+        final max  = _atMax(pts);
+
+        return Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: col.withOpacity(0.25)),
+            boxShadow: [BoxShadow(
+              color: Colors.black.withOpacity(0.06),
+              blurRadius: 16,
+              offset: const Offset(0, 4),
+            )],
+          ),
+          child: Column(children: [
+
+            // ── Tier header bar ──────────────────────────────────────────
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 13),
+              decoration: BoxDecoration(
+                color: col.withOpacity(0.07),
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(19)),
+              ),
+              child: Row(children: [
+                Container(
+                  padding: const EdgeInsets.all(7),
+                  decoration: BoxDecoration(
+                    color: col.withOpacity(0.12),
+                    borderRadius: BorderRadius.circular(9),
+                  ),
+                  child: Icon(tier['icon'] as IconData, color: col, size: 18),
                 ),
-              ],
+                const SizedBox(width: 10),
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(S.of(context).membership_level,
+                      style: const TextStyle(color: Color(0xFF94A3B8), fontSize: 10)),
+                  Text("${tier['label']} Member",
+                      style: TextStyle(
+                          color: col, fontWeight: FontWeight.bold, fontSize: 14)),
+                ]),
+                const Spacer(),
+                Text(S.of(context).points_wallet_label,
+                    style: const TextStyle(
+                        color: Color(0xFFCBD5E1), fontSize: 10, letterSpacing: 1.2)),
+              ]),
             ),
-          ),
-        ],
-      ),
+
+            // ── Balance + ring ───────────────────────────────────────────
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 18, 18, 0),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+                // Points number
+                prov.isLoading
+                    ? const SizedBox(width: 24, height: 24,
+                        child: CircularProgressIndicator(
+                            color: Color(0xFF007052), strokeWidth: 2.5))
+                    : RichText(
+                        text: TextSpan(children: [
+                          TextSpan(
+                            text: "$pts",
+                            style: const TextStyle(
+                                color: Color(0xFF1E293B),
+                                fontSize: 52,
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: -2),
+                          ),
+                          TextSpan(
+                            text: "  ${S.of(context).pts_label}",
+                            style: const TextStyle(
+                                color: Color(0xFF94A3B8),
+                                fontSize: 17,
+                                fontWeight: FontWeight.w500),
+                          ),
+                        ]),
+                      ),
+                const Spacer(),
+                // Circular progress ring
+                SizedBox(
+                  width: 58, height: 58,
+                  child: Stack(alignment: Alignment.center, children: [
+                    CircularProgressIndicator(
+                      value: _prog(pts),
+                      strokeWidth: 5.5,
+                      backgroundColor: const Color(0xFFF1F5F9),
+                      valueColor: AlwaysStoppedAnimation<Color>(col),
+                    ),
+                    Icon(tier['icon'] as IconData, color: col, size: 22),
+                  ]),
+                ),
+              ]),
+            ),
+
+            // ── Progress bar ─────────────────────────────────────────────
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 14, 18, 0),
+              child: Column(children: [
+                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                  Text(
+                    max
+                        ? S.of(context).max_tier_reached
+                        : "${S.of(context).next_level}: ${_nextLabel(pts)}",
+                    style: const TextStyle(color: Color(0xFF94A3B8), fontSize: 11),
+                  ),
+                  if (!max)
+                    Text(
+                      "${_next(pts) - pts} ${S.of(context).pts_remaining}",
+                      style: const TextStyle(color: Color(0xFF94A3B8), fontSize: 11),
+                    ),
+                ]),
+                const SizedBox(height: 7),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(6),
+                  child: LinearProgressIndicator(
+                    value: _prog(pts),
+                    minHeight: 7,
+                    backgroundColor: const Color(0xFFF1F5F9),
+                    valueColor: AlwaysStoppedAnimation<Color>(col),
+                  ),
+                ),
+              ]),
+            ),
+
+            // ── Footer note ──────────────────────────────────────────────
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF8FAFC),
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                ),
+                child: Row(children: [
+                  const Icon(Icons.info_outline_rounded,
+                      color: Color(0xFF94A3B8), size: 15),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(S.of(context).points_earn_hint,
+                        style: const TextStyle(
+                            color: Color(0xFF64748B), fontSize: 12)),
+                  ),
+                ]),
+              ),
+            ),
+          ]),
+        );
+      },
     );
   }
+}
 
-  Widget _buildActionTile({required IconData icon, required String title, required Color color, required VoidCallback onTap}) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      decoration: BoxDecoration(
-        color: Colors.white, 
-        borderRadius: BorderRadius.circular(15),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.02), blurRadius: 5)],
-      ),
-      child: ListTile(
-        leading: Icon(icon, color: color),
-        title: Text(title, style: TextStyle(color: color, fontWeight: FontWeight.bold, fontSize: 15)),
-        trailing: Icon(Icons.arrow_forward_ios_rounded, size: 14, color: color),
-        onTap: onTap,
+// ═══════════════════════════════════════════════════════════════════════════
+// SECTION CARD
+// ═══════════════════════════════════════════════════════════════════════════
+class _CardSection extends StatelessWidget {
+  final String title;
+  final List<Widget> children;
+  const _CardSection({required this.title, required this.children});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 4, bottom: 8),
+          child: Text(
+            title.toUpperCase(),
+            style: const TextStyle(
+                color: Color(0xFF94A3B8),
+                fontSize: 10,
+                letterSpacing: 1.4,
+                fontWeight: FontWeight.w600),
+          ),
+        ),
+        Container(
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: [BoxShadow(
+              color: Colors.black.withOpacity(0.04),
+              blurRadius: 12,
+              offset: const Offset(0, 3),
+            )],
+          ),
+          child: Column(children: children),
+        ),
+      ]),
+    );
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// INFO ROW
+// ═══════════════════════════════════════════════════════════════════════════
+class _InfoRow extends StatelessWidget {
+  final IconData icon;
+  final String label, value;
+  const _InfoRow({required this.icon, required this.label, required this.value});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      child: Row(children: [
+        Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: const Color(0xFF007052).withOpacity(0.08),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Icon(icon, color: const Color(0xFF007052), size: 18),
+        ),
+        const SizedBox(width: 14),
+        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(label,
+              style: const TextStyle(color: Color(0xFF94A3B8), fontSize: 11)),
+          const SizedBox(height: 3),
+          Text(value,
+              style: const TextStyle(
+                  color: Color(0xFF1E293B),
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600)),
+        ])),
+      ]),
+    );
+  }
+}
+
+class _RowDivider extends StatelessWidget {
+  const _RowDivider();
+  @override
+  Widget build(BuildContext context) =>
+      const Divider(height: 1, indent: 54, endIndent: 0, color: Color(0xFFF1F5F9));
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// LOGOUT BUTTON
+// ═══════════════════════════════════════════════════════════════════════════
+class _LogoutBtn extends StatelessWidget {
+  final VoidCallback onTap;
+  const _LogoutBtn({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(vertical: 15),
+        decoration: BoxDecoration(
+          color: Colors.red.shade50,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: Colors.red.shade100),
+        ),
+        child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          Icon(Icons.logout_rounded, color: Colors.red.shade600, size: 20),
+          const SizedBox(width: 10),
+          Text(S.of(context).logout,
+              style: TextStyle(
+                  color: Colors.red.shade600,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 15)),
+        ]),
       ),
     );
   }

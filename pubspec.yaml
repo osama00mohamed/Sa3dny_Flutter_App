@@ -21,6 +21,9 @@ dependencies:
   flutter_secure_storage: ^10.0.0
   video_player: ^2.11.1
   image_picker: ^1.2.1
+  url_launcher: ^6.3.2
+  file_picker: ^11.0.2
+  open_file: ^3.5.11
 
 dev_dependencies:
   flutter_test:

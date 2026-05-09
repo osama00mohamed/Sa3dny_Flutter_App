@@ -208,16 +208,143 @@ class MessageLookup extends MessageLookupByLibrary {
     "selectedService": MessageLookupByLibrary.simpleMessage("Select Service"),
     "phoneNumber": MessageLookupByLibrary.simpleMessage("Phone Number"),
     "confirmRequest": MessageLookupByLibrary.simpleMessage("Confirm Request"),
-    "numberToContactYou": MessageLookupByLibrary.simpleMessage("Number to Contact You"),
-    "personal_info": MessageLookupByLibrary.simpleMessage("Personal Information"),
+    "numberToContactYou": MessageLookupByLibrary.simpleMessage(
+      "Number to Contact You",
+    ),
+    "personal_info": MessageLookupByLibrary.simpleMessage(
+      "Personal Information",
+    ),
     "name": MessageLookupByLibrary.simpleMessage("Name"),
     "price": MessageLookupByLibrary.simpleMessage("Price"),
-    "payment_success": MessageLookupByLibrary.simpleMessage("Payment Successful"),
-    "chat_with_provider": MessageLookupByLibrary.simpleMessage("Chat with Provider"),
+    "payment_success": MessageLookupByLibrary.simpleMessage(
+      "Payment Successful",
+    ),
+    "chat_with_provider": MessageLookupByLibrary.simpleMessage(
+      "Chat with Provider",
+    ),
     "languageCode": MessageLookupByLibrary.simpleMessage("Language Code"),
     "no": MessageLookupByLibrary.simpleMessage("No"),
     "yes": MessageLookupByLibrary.simpleMessage("Yes"),
-
-
+    "awaiting_admin_approval": MessageLookupByLibrary.simpleMessage(
+      "Awaiting Admin Approval",
+    ),
+    "completed": MessageLookupByLibrary.simpleMessage("Completed"),
+    "payment_rejected_retry": MessageLookupByLibrary.simpleMessage(
+      "Payment Rejected - Retry",
+    ),
+    "confirm_payment": MessageLookupByLibrary.simpleMessage("Confirm Payment"),
+    "wallet_number_label": MessageLookupByLibrary.simpleMessage(
+      "Wallet Number (Vodafone Cash)",
+    ),
+    "instapay_hint": MessageLookupByLibrary.simpleMessage(
+      "Click here to transfer via Instapay directly",
+    ),
+    "upload_screenshot_hint": MessageLookupByLibrary.simpleMessage(
+      "Upload payment receipt screenshot",
+    ),
+    "submit_for_review": MessageLookupByLibrary.simpleMessage(
+      "Submit for Review",
+    ),
+    "error_pick_image": MessageLookupByLibrary.simpleMessage(
+      "Please select a payment receipt image",
+    ),
+    "payment_sent_title": MessageLookupByLibrary.simpleMessage(
+      "Sent Successfully",
+    ),
+    "payment_sent_msg": MessageLookupByLibrary.simpleMessage(
+      "Payment receipt sent. Admin will review it and open the chat shortly.",
+    ),
+    "type_message": MessageLookupByLibrary.simpleMessage("Type a message..."),
+    "chat_locked": MessageLookupByLibrary.simpleMessage("Chat locked"),
+    "price_offer": MessageLookupByLibrary.simpleMessage("Price Offer"),
+    "egp": MessageLookupByLibrary.simpleMessage("EGP"),
+    "no_requests_found": MessageLookupByLibrary.simpleMessage(
+      "No requests found",
+    ),
+    "accept_offer": MessageLookupByLibrary.simpleMessage("Accept Offer"),
+    "pay_now": MessageLookupByLibrary.simpleMessage("Pay Now"),
+    "open_chat": MessageLookupByLibrary.simpleMessage("Open Chat"),
+    "confirm_offer_title": MessageLookupByLibrary.simpleMessage(
+      "Confirm Offer",
+    ),
+    "confirm_offer_msg": MessageLookupByLibrary.simpleMessage(
+      "Do you agree to the offer for",
+    ),
+    "new_offer": MessageLookupByLibrary.simpleMessage("New Offer"),
+    "approved": MessageLookupByLibrary.simpleMessage("Approved"),
+    "paid": MessageLookupByLibrary.simpleMessage("Paid"),
+    "pending": MessageLookupByLibrary.simpleMessage("Pending"),
+    "connected": MessageLookupByLibrary.simpleMessage("Connected"),
+    "awaiting_payment": MessageLookupByLibrary.simpleMessage(
+      "Awaiting Payment",
+    ),
+    "no_messages_yet": MessageLookupByLibrary.simpleMessage(
+      "No messages yet, start chatting!",
+    ),
+    "chat_locked_payment": MessageLookupByLibrary.simpleMessage(
+      "Chat locked until payment",
+    ),
+    "send_message_fail": MessageLookupByLibrary.simpleMessage(
+      "Failed to send message",
+    ),
+    "payment_failed": MessageLookupByLibrary.simpleMessage("Payment failed"),
+    "must_pay_to_chat": MessageLookupByLibrary.simpleMessage(
+      "Pay to activate chat with the provider",
+    ),
+    "auto_refresh_hint": MessageLookupByLibrary.simpleMessage(
+      "Will auto-refresh when offers arrive",
+    ),
+    "accept_offer_note": MessageLookupByLibrary.simpleMessage(
+      "You will be taken to the payment page after accepting",
+    ),
+    "payment_methods": MessageLookupByLibrary.simpleMessage("Payment Methods"),
+    "sender_phone_label": MessageLookupByLibrary.simpleMessage(
+      "Sender Phone Number",
+    ),
+    "sender_phone_hint": MessageLookupByLibrary.simpleMessage("01XXXXXXXXX"),
+    "pick_image_label": MessageLookupByLibrary.simpleMessage(
+      "Tap to attach receipt",
+    ),
+    "required_amount": MessageLookupByLibrary.simpleMessage("Amount to Pay"),
+    "points_on_submit": MessageLookupByLibrary.simpleMessage(
+      "You will earn 10 points on submission",
+    ),
+    "points_awarded_payment": MessageLookupByLibrary.simpleMessage(
+      "+10 points added to your balance",
+    ),
+    "cannot_open_link": MessageLookupByLibrary.simpleMessage(
+      "Cannot open link right now",
+    ),
+    "membership_level": MessageLookupByLibrary.simpleMessage(
+      "Membership Level",
+    ),
+    "points_wallet_label": MessageLookupByLibrary.simpleMessage(
+      "POINTS WALLET",
+    ),
+    "pts_label": MessageLookupByLibrary.simpleMessage("pts"),
+    "pts_remaining": MessageLookupByLibrary.simpleMessage("points remaining"),
+    "max_tier_reached": MessageLookupByLibrary.simpleMessage("Max Tier"),
+    "next_level": MessageLookupByLibrary.simpleMessage("Next Level"),
+    "points_earn_hint": MessageLookupByLibrary.simpleMessage(
+      "Earn 10 points with every successful payment",
+    ),
+    "attach_file": MessageLookupByLibrary.simpleMessage("Attach File"),
+    "gallery": MessageLookupByLibrary.simpleMessage("Gallery"),
+    "document": MessageLookupByLibrary.simpleMessage("Document"),
+    "file": MessageLookupByLibrary.simpleMessage("File"),
+    "tap_to_download": MessageLookupByLibrary.simpleMessage("Tap to download"),
+    "downloading_file": MessageLookupByLibrary.simpleMessage(
+      "Downloading file...",
+    ),
+    "download_failed": MessageLookupByLibrary.simpleMessage(
+      "Download failed, please try again",
+    ),
+    "uploading_file": MessageLookupByLibrary.simpleMessage("Uploading file..."),
+    "chat_closed_by_admin": MessageLookupByLibrary.simpleMessage(
+      "Chat has been closed by admin",
+    ),
+    "points_after_admin": MessageLookupByLibrary.simpleMessage(
+      "You will earn 10 points after admin approves",
+    ),
   };
 }

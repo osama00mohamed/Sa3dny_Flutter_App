@@ -1021,7 +1021,175 @@ class S {
   String get pay_now {
     return Intl.message('Pay Now', name: 'pay_now', desc: '', args: []);
   }
-  
+  ///`awaiting_admin_approval`
+  String get awaiting_admin_approval {
+    return Intl.message('Awaiting Admin Approval', name: 'awaiting_admin_approval', desc: '', args: []);
+  }
+///ّ`completed`
+  String get completed {
+    return Intl.message('Completed', name: 'completed', desc: '', args: []);
+  }
+  ///`payment_rejected_retry`
+  String get payment_rejected_retry {
+    return Intl.message('Payment Rejected - Retry', name: 'payment_rejected_retry', desc: '', args: []);
+  }
+  /// `Confirm Payment`
+  String get confirm_payment {
+    return Intl.message('Confirm Payment', name: 'confirm_payment', desc: '', args: []);
+  }
+
+  /// `Wallet Number (Vodafone Cash)`
+  String get wallet_number_label {
+    return Intl.message('Wallet Number (Vodafone Cash)', name: 'wallet_number_label', desc: '', args: []);
+  }
+
+  /// `Click here to transfer via Instapay directly`
+  String get instapay_hint {
+    return Intl.message('Click here to transfer via Instapay directly', name: 'instapay_hint', desc: '', args: []);
+  }
+
+  /// `Upload payment receipt screenshot`
+  String get upload_screenshot_hint {
+    return Intl.message('Upload payment receipt screenshot', name: 'upload_screenshot_hint', desc: '', args: []);
+  }
+
+  /// `Submit for Review`
+  String get submit_for_review {
+    return Intl.message('Submit for Review', name: 'submit_for_review', desc: '', args: []);
+  }
+
+  /// `Please select a payment receipt image`
+  String get error_pick_image {
+    return Intl.message('Please select a payment receipt image', name: 'error_pick_image', desc: '', args: []);
+  }
+
+  /// `Sent Successfully`
+  String get payment_sent_title {
+    return Intl.message('Sent Successfully', name: 'payment_sent_title', desc: '', args: []);
+  }
+
+  /// `Payment receipt sent. Admin will review it and open the chat shortly.`
+  String get payment_sent_msg {
+    return Intl.message('Payment receipt sent. Admin will review it and open the chat shortly.', name: 'payment_sent_msg', desc: '', args: []);
+  }
+  ///`auto_refresh_hint`
+  String get auto_refresh_hint {
+    return Intl.message('Auto-refreshing offers...', name: 'auto_refresh_hint', desc: '', args: []);
+  }
+  ///`accept_offer_note`
+  String get accept_offer_note {
+    return Intl.message('Note: Accepting an offer will connect you with the provider and open the chat.', name: 'accept_offer_note', desc: '', args: []);
+  }
+  ///`payment_methods`
+  String get payment_methods {
+    return Intl.message('Payment Methods', name: 'payment_methods', desc: '', args: []);
+  }
+  ///`sender_phone_label`
+  String get sender_phone_label {
+    return Intl.message('Sender Phone Number', name: 'sender_phone_label', desc: '', args: []);
+  }
+  ///`sender_phone_hint`
+  String get sender_phone_hint {
+    return Intl.message('Enter the phone number used for payment', name: 'sender_phone_hint', desc: '', args: []);
+  }
+  ///`pick_image_label`
+  String get pick_image_label {
+    return Intl.message('Pick Image', name: 'pick_image_label', desc: '', args: []);
+  }
+  ///`required_amount`
+  String get required_amount {
+    return Intl.message('Required Amount', name: 'required_amount', desc: '', args: []);
+  }
+  ///`points_on_submit`
+  String get points_on_submit {
+    return Intl.message('You will earn points upon submitting payment proof', name: 'points_on_submit', desc: '', args: []);
+  }
+  ///`points_awarded_payment`
+  String get points_awarded_payment {
+    return Intl.message('Points awarded after payment is confirmed', name: 'points_awarded_payment', desc: '', args: []);
+  }
+  ///`cannot_open_link`
+  String get cannot_open_link {
+    return Intl.message('Cannot open link', name: 'cannot_open_link', desc: '', args: []);
+  }
+  ///`membership_level`
+  String get membership_level {
+    return Intl.message('Membership Level', name: 'membership_level', desc: '', args: []);
+  }
+  ///`points_wallet_label`
+  String get points_wallet_label {
+    return Intl.message('Points Wallet', name: 'points_wallet_label', desc: '', args: []);
+  }
+  ///`pts_label`
+  String get pts_label {
+    return Intl.message('pts', name: 'pts_label', desc: '', args: []);
+  }
+  ///`pts_remaining`
+  String get pts_remaining {
+    return Intl.message('pts remaining', name: 'pts_remaining', desc: '', args: []);
+  }
+  ///`max_tier_reached`
+  String get max_tier_reached {
+    return Intl.message('You have reached the maximum tier', name: 'max_tier_reached', desc: '', args: []);
+  }
+  ///`next_level`
+  String get next_level {
+    return Intl.message('Next Level', name: 'next_level', desc: '', args: []);
+  }
+  ///`points_earn_hint`
+  String get points_earn_hint {
+    return Intl.message('Earn points by completing services and submitting payment proof', name: 'points_earn_hint', desc: '', args: []);
+  }
+  /// `Attach File`
+  String get attach_file {
+    return Intl.message('Attach File', name: 'attach_file', desc: '', args: []);
+  }
+
+  /// `Gallery`
+  String get gallery {
+    return Intl.message('Gallery', name: 'gallery', desc: '', args: []);
+  }
+
+  /// `Document`
+  String get document {
+    return Intl.message('Document', name: 'document', desc: '', args: []);
+  }
+
+  /// `File`
+  String get file {
+    return Intl.message('File', name: 'file', desc: '', args: []);
+  }
+
+  /// `Tap to download`
+  String get tap_to_download {
+    return Intl.message('Tap to download', name: 'tap_to_download', desc: '', args: []);
+  }
+
+  /// `Downloading file...`
+  String get downloading_file {
+    return Intl.message('Downloading file...', name: 'downloading_file', desc: '', args: []);
+  }
+
+  /// `Download failed, please try again`
+  String get download_failed {
+    return Intl.message('Download failed, please try again', name: 'download_failed', desc: '', args: []);
+  }
+
+  /// `Uploading file...`
+  String get uploading_file {
+    return Intl.message('Uploading file...', name: 'uploading_file', desc: '', args: []);
+  }
+
+  /// `Chat has been closed by admin`
+  String get chat_closed_by_admin {
+    return Intl.message('Chat has been closed by admin', name: 'chat_closed_by_admin', desc: '', args: []);
+  }
+
+  /// `You will earn 10 points after admin approves your payment`
+  String get points_after_admin {
+    return Intl.message('You will earn 10 points after admin approves your payment', name: 'points_after_admin', desc: '', args: []);
+  }
+
 
 }
 
