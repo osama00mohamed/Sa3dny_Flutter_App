@@ -5,7 +5,7 @@ import 'package:sa3dny/core/utils/dio_client.dart';
 import 'package:sa3dny/core/utils/token_storage.dart';
 
 class AuthService {
-  // ✅ Register Customer
+  //  Register Customer
   Future<Map<String, dynamic>> registerCustomer({
     required String name,
     required String phone,
@@ -27,7 +27,7 @@ class AuthService {
         },
       );
 
-      // تمرير الـ userId القادم من السيرفر (تأكد من المسمى في الـ JSON: id أو userId)
+      
       await TokenStorage.saveUserData(
         token: res.data["token"],
         role: res.data["role"],
@@ -46,7 +46,7 @@ class AuthService {
     }
   }
 
-  // ✅ Login
+  //  Login
   Future<Map<String, dynamic>> login({
     required String email,
     required String password,
@@ -60,13 +60,13 @@ class AuthService {
         },
       );
 
-      // تمرير الـ userId القادم من السيرفر عند تسجيل الدخول
+    
       await TokenStorage.saveUserData(
         token: res.data["token"],
         role: res.data["role"],
         name: res.data["name"],
         email: res.data["email"],
-        userId: res.data["id"] ?? res.data["userId"], // التأكد من جلب الـ ID
+        userId: res.data["id"] ?? res.data["userId"], 
       );
 
       return res.data;
@@ -79,7 +79,7 @@ class AuthService {
     }
   }
 
-  // ✅ Logout
+  //  Logout
   Future<void> logout() async {
     await TokenStorage.clear();
   }

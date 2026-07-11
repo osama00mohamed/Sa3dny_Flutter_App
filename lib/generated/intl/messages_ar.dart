@@ -363,6 +363,168 @@ class MessageLookup extends MessageLookupByLibrary {
     "points_after_admin": MessageLookupByLibrary.simpleMessage(
       "ستحصل على 10 نقاط بعد موافقة الإدارة على الدفع",
     ),
-
+    "becomeProvider": MessageLookupByLibrary.simpleMessage(
+      "كن مزود خدمة",
+    ),
+    "governorate": MessageLookupByLibrary.simpleMessage(
+      "المحافظة",
+    ),
+    "nationalId": MessageLookupByLibrary.simpleMessage(
+      "الرقم القومي",
+    ),
+    "registerAsProvider": MessageLookupByLibrary.simpleMessage(
+      "تسجيل كمزود خدمة",
+    ),
+    "serviceCategory": MessageLookupByLibrary.simpleMessage(
+      "فئة الخدمة",
+    ),
+    "service": MessageLookupByLibrary.simpleMessage(
+      "الخدمة",
+    ),
+    "bio": MessageLookupByLibrary.simpleMessage(
+      "نبذة عنك (اختياري)",
+    ),
+    "pendingApprovalTitle": MessageLookupByLibrary.simpleMessage(
+      "في انتظار موافقة الإدارة",
+    ),
+    "pendingApprovalMsg": MessageLookupByLibrary.simpleMessage(
+      "تم إرسال طلبك بنجاح. ستتم مراجعة بياناتك من قبل الإدارة، وسيتم إعلامك عند الموافقة.",
+    ),
+    "waitingForAdmin": MessageLookupByLibrary.simpleMessage(
+      "يرجى الانتظار حتى يتم مراجعة طلبك من قبل الإدارة.",
+    ),
+    "serviceName": MessageLookupByLibrary.simpleMessage(
+      "اسم الخدمة",
+    ),
+    "uploadNationalId": MessageLookupByLibrary.simpleMessage(
+      "رفع صورة البطاقة القومية",
+    ),
+    "approvedMessage": MessageLookupByLibrary.simpleMessage(
+      "تمت الموافقة على طلبك! يمكنك الآن تسجيل الدخول.",
+    ),
+    "cairo": MessageLookupByLibrary.simpleMessage(
+      "القاهرة",
+    ),
+    "giza": MessageLookupByLibrary.simpleMessage(
+      "الجيزة",
+    ),
+    "alexandria": MessageLookupByLibrary.simpleMessage(
+      "الإسكندرية",
+    ),
+    "luxor": MessageLookupByLibrary.simpleMessage(
+      "الأقصر",
+      ),
+    "aswan": MessageLookupByLibrary.simpleMessage(
+      "أسوان",
+      ),
+    "sohag": MessageLookupByLibrary.simpleMessage(
+      "سوهاج",
+      ),
+    "qena": MessageLookupByLibrary.simpleMessage(
+      "قنا",
+      ),
+    "minya": MessageLookupByLibrary.simpleMessage(
+      "المنيا",
+      ),
+    "beniSuef": MessageLookupByLibrary.simpleMessage(
+      "بني سويف",
+      ),
+    "fayoum": MessageLookupByLibrary.simpleMessage(
+      "الفيوم",
+      ),
+    "dakahlia": MessageLookupByLibrary.simpleMessage(
+      "الدقهلية",
+      ),
+    "sharqia": MessageLookupByLibrary.simpleMessage(
+      "الشرقية",
+      ),
+    "gharbia": MessageLookupByLibrary.simpleMessage(
+      "الغربية",
+      ),
+    "monufia": MessageLookupByLibrary.simpleMessage(
+      "المنوفية",
+      ),
+    "qalyubia": MessageLookupByLibrary.simpleMessage(
+      "قليوبية",
+      ),
+    "kafrElSheikh": MessageLookupByLibrary.simpleMessage(
+      "كفر الشيخ",
+      ),
+    "beheira": MessageLookupByLibrary.simpleMessage(
+      "البحيرة",
+      ),
+    "damietta": MessageLookupByLibrary.simpleMessage(
+      "دمياط",
+      ),
+    "portSaid": MessageLookupByLibrary.simpleMessage(
+      "بورسعيد",
+      ),
+    "ismailia": MessageLookupByLibrary.simpleMessage(
+      "إسماعيلية",
+      ),
+    "suez": MessageLookupByLibrary.simpleMessage(
+      "السويس",
+      ),
+    "northSinai": MessageLookupByLibrary.simpleMessage(
+      "شمال سيناء",
+      ),
+    "southSinai": MessageLookupByLibrary.simpleMessage(
+      "جنوب سيناء",
+      ),
+    "redSea": MessageLookupByLibrary.simpleMessage(
+      " البحر الأحمر",
+      ),
+    "newValley": MessageLookupByLibrary.simpleMessage(
+      " فالى الجديد",
+      ),
+    "matruh": MessageLookupByLibrary.simpleMessage(
+      "مطروح",
+      ),
+    "bioRequiredError": MessageLookupByLibrary.simpleMessage(
+      "الرجاء كتابة نبذة عن خبرتك، أو إدخال 'لا يوجد' إذا لم يكن لديك خبرة.",
+    ),
+    "bioHint": MessageLookupByLibrary.simpleMessage(
+      "نبذة عنك (اكتب تفاصيل حول خبرتك، أو ادخل 'لا يوجد' إذا لم يكن لديك خبرة)",
+    ),
+    "pressAgainToExit": MessageLookupByLibrary.simpleMessage(
+      "اضغط مرة أخرى للخروج",
+    ),
+"dashboard": MessageLookupByLibrary.simpleMessage("داشبورد"),
+"messages": MessageLookupByLibrary.simpleMessage("الرسائل"),
+"booking": MessageLookupByLibrary.simpleMessage("الحجوزات"),
+"sendOffer": MessageLookupByLibrary.simpleMessage("إرسال عرض"),
+"editOffer": MessageLookupByLibrary.simpleMessage("تعديل العرض"),
+"myOffer": MessageLookupByLibrary.simpleMessage("عرضي"),
+"enterPrice": MessageLookupByLibrary.simpleMessage("أدخل السعر"),
+"offerSentSuccess": MessageLookupByLibrary.simpleMessage("تم إرسال العرض بنجاح"),
+"noRequestsAvailable": MessageLookupByLibrary.simpleMessage("لا توجد طلبات"),
+"noMessages": MessageLookupByLibrary.simpleMessage("لا توجد رسائل"),
+"noBookings": MessageLookupByLibrary.simpleMessage("لا توجد حجوزات"),
+"totalOffers": MessageLookupByLibrary.simpleMessage("إجمالي العروض"),
+"rating": MessageLookupByLibrary.simpleMessage("التقييم"),
+"closed": MessageLookupByLibrary.simpleMessage("مغلق"),
+"statusHasOffers": MessageLookupByLibrary.simpleMessage("لديه عروض"),
+"statusChatOpen": MessageLookupByLibrary.simpleMessage("الشات مفتوح"),
+"statusChatClosed": MessageLookupByLibrary.simpleMessage("الشات مغلق"),
+"statusPaymentSubmitted": MessageLookupByLibrary.simpleMessage("في انتظار الدفع"),
+"statusCompleted": MessageLookupByLibrary.simpleMessage("مكتمل"),
+"profile": MessageLookupByLibrary.simpleMessage("الملف الشخصي"),
+"requestAdditionalPayment": MessageLookupByLibrary.simpleMessage("طلب دفع إضافي"),
+"requestAdditionalPaymentDesc": MessageLookupByLibrary.simpleMessage("سيتم إغلاق الشات حتى يقوم العميل بالدفع"),
+"enterAmount": MessageLookupByLibrary.simpleMessage("أدخل المبلغ"),
+"sendPaymentRequest": MessageLookupByLibrary.simpleMessage("إرسال طلب الدفع"),
+"paymentRequestSent": MessageLookupByLibrary.simpleMessage("تم إرسال طلب الدفع بنجاح"),
+"awaitingPaymentFromCustomer": MessageLookupByLibrary.simpleMessage("في انتظار دفع العميل"),
+"paymentRequestedTitle": MessageLookupByLibrary.simpleMessage("طلب دفع إضافي"),
+"additional_amount": MessageLookupByLibrary.simpleMessage("مبلغ إضافي"),
+"additional_payment_done": MessageLookupByLibrary.simpleMessage("تم دفع المبلغ الإضافي بنجاح"),
+"awaiting_additional_payment_approval": MessageLookupByLibrary.simpleMessage("في انتظار تأكيد الدفع الإضافي"),
+"open_chat_for_payment": MessageLookupByLibrary.simpleMessage("فتح المحادثة للدفع"),
+"tap_to_pay_now": MessageLookupByLibrary.simpleMessage("اضغط للدفع الآن"),
+"notifications": MessageLookupByLibrary.simpleMessage("الإشعارات"),
+"noNotifications": MessageLookupByLibrary.simpleMessage("لا توجد إشعارات"),
+"unread": MessageLookupByLibrary.simpleMessage("غير مقروء"),
+"pullToRefresh": MessageLookupByLibrary.simpleMessage("اسحب للتحديث"),
+"convertPointsHint": MessageLookupByLibrary.simpleMessage("اجمع النقاط الآن! قريباً ستتمكن من تحويلها إلى أموال حقيقية في محفظتك."),
   };
 }

@@ -62,16 +62,16 @@ class _LoginViewBodyState extends State<LoginViewBody> {
         password: password!,
       );
 
-      // ✅ طباعة الداتا كاملة للتأكد من المسميات
+     
       debugPrint("🔍 Full Server Response: $data");
 
-      // ✅ التقاط الـ Identity ID (UserId) لضمان عدم حدوث 404 في الـ GET
+      
       final String capturedUserId = (data["userId"] ?? 
                                      data["id"] ?? 
                                      data["uId"] ?? 
                                      data["uid"])?.toString() ?? "";
 
-      debugPrint("🆔 Saved User ID: $capturedUserId");
+      debugPrint(" Saved User ID: $capturedUserId");
 
       await TokenStorage.saveUserData(
         token: data["token"]?.toString() ?? "",

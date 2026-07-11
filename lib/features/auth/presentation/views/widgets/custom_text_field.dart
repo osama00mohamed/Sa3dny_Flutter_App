@@ -9,7 +9,8 @@ class CustomTextField extends StatelessWidget {
   final void Function(String?)? onSaved;
   final void Function(String)? onChanged;
   final TextInputType? keyboardType;
-  final List<TextInputFormatter>? inputFormatters; 
+  final List<TextInputFormatter>? inputFormatters;
+  final int? maxLines;
 
   const CustomTextField({
     super.key,
@@ -21,12 +22,14 @@ class CustomTextField extends StatelessWidget {
     this.onChanged,
     this.keyboardType,
     this.inputFormatters,
+    this.maxLines,
   });
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
       obscureText: obscureText,
+      maxLines: obscureText ? 1 : (maxLines ?? 1),
       validator: validator,
       onSaved: onSaved,
       onChanged: onChanged,

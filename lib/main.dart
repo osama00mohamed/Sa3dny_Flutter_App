@@ -1,22 +1,24 @@
-// FILE: lib/main.dart
-// ACTION: Replace your existing main.dart with this file.
-// CHANGE: Added PointsProvider alongside LocaleProvider via MultiProvider.
-
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
+import 'package:sa3dny/core/constants/app_routes.dart';
+import 'package:sa3dny/core/constants/app_theme.dart';
+import 'package:sa3dny/core/network/dio_client.dart';
 import 'package:sa3dny/core/providers/locale_provider.dart';
 import 'package:sa3dny/core/providers/points_provider.dart';
-import 'package:sa3dny/core/utils/dio_client.dart';
-import 'package:sa3dny/features/auth/login/presentation/views/login_view.dart';
-import 'package:sa3dny/features/auth/register/presentation/views/register_view.dart';
+import 'package:sa3dny/features/auth/presentation/views/login/login_view.dart';
+import 'package:sa3dny/features/auth/presentation/views/register/register_view.dart';
+import 'package:sa3dny/features/auth/presentation/views/register_provider/register_provider_view.dart';
 import 'package:sa3dny/features/home/presentation/views/home_view.dart';
+import 'package:sa3dny/features/home/presentation/views/provider_home/provider_home_view.dart';
 import 'package:sa3dny/features/splash/presentation/views/splash_view.dart';
 import 'package:sa3dny/generated/l10n.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:sa3dny/injection_container.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   DioClient.init();
+  setupInjection();
   runApp(
     MultiProvider(
       providers: [
@@ -34,6 +36,8 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.light,
       locale: Provider.of<LocaleProvider>(context).locale,
       localizationsDelegates: const [
         S.delegate,
@@ -42,17 +46,13 @@ class MyApp extends StatelessWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       supportedLocales: S.delegate.supportedLocales,
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        scaffoldBackgroundColor: Colors.white,
-        primaryColor: const Color(0xFF007052),
-        useMaterial3: true,
-      ),
       home: const SplashView(),
       routes: {
-        '/login':    (context) => const LoginView(),
-        '/register': (context) => const RegisterView(),
-        '/home':     (context) => const HomeView(),
+        AppRoutes.login: (_) => const LoginView(),
+        AppRoutes.register: (_) => const RegisterView(),
+        AppRoutes.home: (_) => const HomeView(),
+        AppRoutes.registerProvider: (_) => const RegisterProviderView(),
+        AppRoutes.providerHome: (_) => const ProviderHomeView(),
       },
     );
   }

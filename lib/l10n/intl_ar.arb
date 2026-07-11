@@ -70,6 +70,17 @@
   "generalError": "حدث خطأ ما، حاول مرة أخرى",
   "accountAlreadyExists": "يوجد حساب بهذا البريد الإلكتروني بالفعل",
   "successLoginNow": "تم بنجاح، قم بتسجيل الدخول الآن",
-  
+  "becomeProvider": "انضم كمقدم خدمة"
+"registerAsProvider": "تسجيل كمقدم خدمة"
+"nationalId": "رقم الهوية الوطنية"
+"governorate": "المحافظة"
+"serviceCategory": "فئة الخدمة"
+"serviceName": "اسم الخدمة"
+"nationalIdImage": "صورة بطاقة الهوية"
+"uploadNationalId": "رفع صورة الهوية"
+"bio": "نبذة عنك"
+"pendingApprovalTitle": "في انتظار الموافقة"
+"pendingApprovalMessage": "تم تسجيلك بنجاح! سيتم مراجعة طلبك من قِبل الإدارة وسيتم إشعارك عند القبول."
+"waitingForAdmin": "جارٍ مراجعة طلبك..."
 
 }

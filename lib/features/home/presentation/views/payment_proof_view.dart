@@ -2,13 +2,10 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:sa3dny/core/providers/points_provider.dart';
-import 'package:sa3dny/core/utils/api_constants.dart';
-import 'package:sa3dny/core/utils/dio_client.dart';
+import 'package:sa3dny/core/constants/api_constants.dart';
+import 'package:sa3dny/core/network/dio_client.dart';
 import 'package:sa3dny/generated/l10n.dart';
-import 'chat_view.dart';
 
 class PaymentProofView extends StatefulWidget {
   final String requestId;
@@ -30,9 +27,9 @@ class _PaymentProofViewState extends State<PaymentProofView> {
   final _phoneCtrl    = TextEditingController();
   final _formKey      = GlobalKey<FormState>();
 
-  static const String _walletNumber = "01023354598";
+  static const String _walletNumber = '01023354598';
   static const String _instapayLink =
-      "https://ipn.eg/S/osama7mohamed11/instapay/9ckbMk";
+      'https://ipn.eg/S/osama7mohamed11/instapay/9ckbMk';
 
   static const _bg      = Color(0xFFF4F6F8);
   static const _surface = Colors.white;
@@ -64,11 +61,12 @@ class _PaymentProofViewState extends State<PaymentProofView> {
     try {
       final fileName = _image!.path.split('/').last;
       final formData = FormData.fromMap({
-        "RequestId":    widget.requestId,
-        "Amount":       widget.amount,
-        "Method":       "Wallet/Instapay",
-        "SenderNumber": _phoneCtrl.text.trim(),
-        "Image": await MultipartFile.fromFile(_image!.path, filename: fileName),
+        'RequestId':    widget.requestId,
+        'Amount':       widget.amount,
+        'Method':       'Wallet/Instapay',
+        'SenderNumber': _phoneCtrl.text.trim(),
+        'Image': await MultipartFile.fromFile(
+            _image!.path, filename: fileName),
       });
 
       final response = await DioClient.dio.post(
@@ -77,14 +75,12 @@ class _PaymentProofViewState extends State<PaymentProofView> {
       );
 
       if (response.statusCode == 200 && mounted) {
-        // ✅ لا نضيف نقاط هنا إطلاقاً
-        // النقاط تتضاف في الـ backend عند ApprovePayment
-        // وبتتحدث في الـ Flutter عبر fetchPoints في my_requests_view_body
         _showSuccess();
       }
     } on DioException catch (e) {
       final msg = e.response?.data is Map
-          ? (e.response?.data['message']?.toString() ?? S.of(context).payment_failed)
+          ? (e.response?.data['message']?.toString() ??
+              S.of(context).payment_failed)
           : (e.response?.data?.toString() ?? S.of(context).payment_failed);
       _snack(msg, Colors.red);
     } catch (_) {
@@ -119,7 +115,8 @@ class _PaymentProofViewState extends State<PaymentProofView> {
                 color: _primary.withOpacity(0.1),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.check_rounded, color: _primary, size: 48),
+              child: const Icon(Icons.check_rounded,
+                  color: _primary, size: 48),
             ),
             const SizedBox(height: 18),
             Text(S.of(context).payment_sent_title,
@@ -128,7 +125,6 @@ class _PaymentProofViewState extends State<PaymentProofView> {
                     fontSize: 19,
                     color: Color(0xFF1E293B))),
             const SizedBox(height: 10),
-            // ✅ وضحنا للكاستومر إن النقاط بتيجي بعد موافقة الأدمن
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               decoration: BoxDecoration(
@@ -155,7 +151,9 @@ class _PaymentProofViewState extends State<PaymentProofView> {
             Text(S.of(context).payment_sent_msg,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                    color: Colors.grey.shade600, fontSize: 13, height: 1.5)),
+                    color: Colors.grey.shade600,
+                    fontSize: 13,
+                    height: 1.5)),
             const SizedBox(height: 22),
             SizedBox(
               width: double.infinity,
@@ -167,17 +165,9 @@ class _PaymentProofViewState extends State<PaymentProofView> {
                       borderRadius: BorderRadius.circular(14)),
                 ),
                 onPressed: () {
-                  Navigator.pop(context);
-                  Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => ChatView(
-                        requestId: widget.requestId,
-                        status:    "PaymentSubmitted",
-                        price:     widget.amount,
-                      ),
-                    ),
-                  );
+
+                  Navigator.pop(context); 
+                  Navigator.pop(context, true); 
                 },
                 child: Text(S.of(context).ok,
                     style: const TextStyle(
@@ -219,7 +209,6 @@ class _PaymentProofViewState extends State<PaymentProofView> {
         child: Form(
           key: _formKey,
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-
             _AmountCard(amount: widget.amount),
             const SizedBox(height: 24),
 
@@ -232,7 +221,9 @@ class _PaymentProofViewState extends State<PaymentProofView> {
               accentColor: Colors.red.shade400,
             ),
             const SizedBox(height: 10),
-            _InstapayTile(hint: S.of(context).instapay_hint, onTap: _openInstapay),
+            _InstapayTile(
+                hint: S.of(context).instapay_hint,
+                onTap: _openInstapay),
             const SizedBox(height: 24),
 
             _SectionLabel(S.of(context).sender_phone_label),
@@ -241,10 +232,11 @@ class _PaymentProofViewState extends State<PaymentProofView> {
               controller: _phoneCtrl,
               keyboardType: TextInputType.phone,
               style: const TextStyle(fontSize: 15, color: Color(0xFF1E293B)),
-              decoration: _fieldDecor(
-                  S.of(context).sender_phone_hint, Icons.send_to_mobile_rounded),
-              validator: (v) =>
-                  (v == null || v.isEmpty) ? S.of(context).thisIsRequired : null,
+              decoration: _fieldDecor(S.of(context).sender_phone_hint,
+                  Icons.send_to_mobile_rounded),
+              validator: (v) => (v == null || v.isEmpty)
+                  ? S.of(context).thisIsRequired
+                  : null,
             ),
             const SizedBox(height: 24),
 
@@ -273,7 +265,8 @@ class _PaymentProofViewState extends State<PaymentProofView> {
                           const SizedBox(height: 10),
                           Text(S.of(context).pick_image_label,
                               style: TextStyle(
-                                  color: Colors.grey.shade500, fontSize: 13)),
+                                  color: Colors.grey.shade500,
+                                  fontSize: 13)),
                         ],
                       )
                     : ClipRRect(
@@ -298,7 +291,8 @@ class _PaymentProofViewState extends State<PaymentProofView> {
                 ),
                 child: _isSubmitting
                     ? const SizedBox(
-                        width: 22, height: 22,
+                        width: 22,
+                        height: 22,
                         child: CircularProgressIndicator(
                             color: Colors.white, strokeWidth: 2.5))
                     : Text(S.of(context).submit_for_review,
@@ -315,31 +309,32 @@ class _PaymentProofViewState extends State<PaymentProofView> {
   }
 
   InputDecoration _fieldDecor(String hint, IconData icon) => InputDecoration(
-    hintText: hint,
-    hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 13),
-    prefixIcon: Icon(icon, color: _primary, size: 20),
-    filled: true,
-    fillColor: _surface,
-    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-    border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: _border)),
-    enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: _border)),
-    focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: _primary, width: 1.8)),
-    errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: Colors.red)),
-    focusedErrorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: Colors.red, width: 1.8)),
-  );
+        hintText: hint,
+        hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 13),
+        prefixIcon: Icon(icon, color: _primary, size: 20),
+        filled: true,
+        fillColor: _surface,
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(14),
+            borderSide: const BorderSide(color: _border)),
+        enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(14),
+            borderSide: const BorderSide(color: _border)),
+        focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(14),
+            borderSide: const BorderSide(color: _primary, width: 1.8)),
+        errorBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(14),
+            borderSide: const BorderSide(color: Colors.red)),
+        focusedErrorBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(14),
+            borderSide: const BorderSide(color: Colors.red, width: 1.8)),
+      );
 }
 
-// ── Sub-widgets (unchanged) ────────────────────────────────────────────────
+// ── Sub-widgets ────────────────────────────────────────────────────────────
 
 class _AmountCard extends StatelessWidget {
   final String amount;
@@ -353,14 +348,18 @@ class _AmountCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: const Color(0xFF007052),
         borderRadius: BorderRadius.circular(20),
-        boxShadow: [BoxShadow(
-          color: const Color(0xFF007052).withOpacity(0.3),
-          blurRadius: 18, offset: const Offset(0, 6),
-        )],
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF007052).withOpacity(0.3),
+            blurRadius: 18,
+            offset: const Offset(0, 6),
+          )
+        ],
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          const Icon(Icons.receipt_long_rounded, color: Colors.white70, size: 16),
+          const Icon(Icons.receipt_long_rounded,
+              color: Colors.white70, size: 16),
           const SizedBox(width: 6),
           Text(S.of(context).required_amount,
               style: const TextStyle(color: Colors.white70, fontSize: 13)),
@@ -369,14 +368,18 @@ class _AmountCard extends StatelessWidget {
         Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
           Text(amount,
               style: const TextStyle(
-                  color: Colors.white, fontSize: 46,
-                  fontWeight: FontWeight.bold, letterSpacing: -1)),
+                  color: Colors.white,
+                  fontSize: 46,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: -1)),
           const SizedBox(width: 8),
           Padding(
             padding: const EdgeInsets.only(bottom: 7),
             child: Text(S.of(context).egp,
                 style: const TextStyle(
-                    color: Colors.white70, fontSize: 18, fontWeight: FontWeight.w500)),
+                    color: Colors.white70,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w500)),
           ),
         ]),
         const SizedBox(height: 14),
@@ -389,7 +392,6 @@ class _AmountCard extends StatelessWidget {
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             const Icon(Icons.shield_rounded, color: Colors.amber, size: 14),
             const SizedBox(width: 6),
-            // ✅ وضحنا إن النقاط بعد الموافقة مش فوراً
             Text(S.of(context).points_after_admin,
                 style: const TextStyle(color: Colors.white, fontSize: 11)),
           ]),
@@ -405,16 +407,22 @@ class _SectionLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Text(text,
       style: const TextStyle(
-          color: Color(0xFF64748B), fontSize: 12,
-          fontWeight: FontWeight.w600, letterSpacing: 0.4));
+          color: Color(0xFF64748B),
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+          letterSpacing: 0.4));
 }
 
 class _InfoTile extends StatelessWidget {
   final IconData icon;
-  final String label, value;
-  final Color accentColor;
-  const _InfoTile({required this.icon, required this.label,
-      required this.value, required this.accentColor});
+  final String   label, value;
+  final Color    accentColor;
+  const _InfoTile({
+    required this.icon,
+    required this.label,
+    required this.value,
+    required this.accentColor,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -424,8 +432,12 @@ class _InfoTile extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: const Color(0xFFE2E8F0)),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.04),
-            blurRadius: 8, offset: const Offset(0, 2))],
+        boxShadow: [
+          BoxShadow(
+              color: Colors.black.withOpacity(0.04),
+              blurRadius: 8,
+              offset: const Offset(0, 2))
+        ],
       ),
       child: Row(children: [
         Container(
@@ -442,8 +454,11 @@ class _InfoTile extends StatelessWidget {
               style: const TextStyle(color: Color(0xFF94A3B8), fontSize: 11)),
           const SizedBox(height: 3),
           Text(value,
-              style: const TextStyle(color: Color(0xFF1E293B),
-                  fontWeight: FontWeight.bold, fontSize: 16, letterSpacing: 0.8)),
+              style: const TextStyle(
+                  color: Color(0xFF1E293B),
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                  letterSpacing: 0.8)),
         ]),
       ]),
     );
@@ -451,7 +466,7 @@ class _InfoTile extends StatelessWidget {
 }
 
 class _InstapayTile extends StatelessWidget {
-  final String hint;
+  final String       hint;
   final VoidCallback onTap;
   const _InstapayTile({required this.hint, required this.onTap});
 
@@ -473,20 +488,27 @@ class _InstapayTile extends StatelessWidget {
               color: Colors.purple.withOpacity(0.1),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Icon(Icons.link_rounded, color: Colors.purple, size: 20),
+            child: const Icon(Icons.link_rounded,
+                color: Colors.purple, size: 20),
           ),
           const SizedBox(width: 14),
           Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Text("InstaPay",
-                  style: TextStyle(color: Color(0xFF94A3B8), fontSize: 11)),
-              const SizedBox(height: 3),
-              Text(hint,
-                  style: const TextStyle(
-                      color: Colors.purple, fontWeight: FontWeight.bold, fontSize: 14)),
-            ]),
+            child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('InstaPay',
+                      style: TextStyle(
+                          color: Color(0xFF94A3B8), fontSize: 11)),
+                  const SizedBox(height: 3),
+                  Text(hint,
+                      style: const TextStyle(
+                          color: Colors.purple,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14)),
+                ]),
           ),
-          const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: Colors.purple),
+          const Icon(Icons.arrow_forward_ios_rounded,
+              size: 14, color: Colors.purple),
         ]),
       ),
     );

@@ -70,6 +70,17 @@
   "generalError": "Something went wrong, try again",
   "accountAlreadyExists": "An account with this email already exists",
   "successLoginNow": "Success, Login now"
-  
+  "becomeProvider": "Become a Provider"
+"registerAsProvider": "Register as Provider"
+"nationalId": "National ID Number"
+"governorate": "Governorate"
+"serviceCategory": "Service Category"
+"serviceName": "Service Name"
+"nationalIdImage": "National ID Image"
+"uploadNationalId": "Upload ID Image"
+"bio": "Bio"
+"pendingApprovalTitle": "Pending Approval"
+"pendingApprovalMessage": "Registered successfully! Your request will be reviewed by the admin and you will be notified upon acceptance."
+"waitingForAdmin": "Reviewing your request..."
   
 }

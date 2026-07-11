@@ -17,31 +17,23 @@ class LanguageSwitcherWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildLocaleBtn(
-      BuildContext context, String label, Locale locale) {
-    bool isSelected =
-        Localizations.localeOf(context).languageCode ==
-            locale.languageCode;
+  Widget _buildLocaleBtn(BuildContext context, String label, Locale locale) {
+    final bool isSelected =
+        Localizations.localeOf(context).languageCode == locale.languageCode;
 
     return InkWell(
-      onTap: () => Provider.of<LocaleProvider>(
-              context,
-              listen: false)
-          .setLocale(locale),
+      onTap: () =>
+          Provider.of<LocaleProvider>(context, listen: false).setLocale(locale),
       child: Container(
-        padding:
-            const EdgeInsets.symmetric(horizontal: 15, vertical: 7),
+        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 7),
         decoration: BoxDecoration(
-          color: isSelected
-              ? const Color(0xFF007052)
-              : Colors.grey[200],
+          color: isSelected ? const Color(0xFF007052) : Colors.grey[200],
           borderRadius: BorderRadius.circular(4),
         ),
         child: Text(
           label,
           style: TextStyle(
-            color:
-                isSelected ? Colors.white : Colors.black,
+            color: isSelected ? Colors.white : Colors.black,
             fontWeight: FontWeight.bold,
             fontSize: 15,
           ),

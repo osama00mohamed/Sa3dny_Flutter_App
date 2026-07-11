@@ -14,7 +14,7 @@ class CustomBackButton extends StatelessWidget {
         height: 45,
         margin: const EdgeInsetsDirectional.only(start: 10),
         decoration: BoxDecoration(
-          color: const Color(0xFF007052), 
+          color: const Color(0xFF007052),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: const Color(0xFF007052),
@@ -30,7 +30,7 @@ class CustomBackButton extends StatelessWidget {
         ),
         child: const Icon(
           Icons.arrow_back_ios_new,
-          color: Colors.white, 
+          color: Colors.white,
           size: 18,
         ),
       ),

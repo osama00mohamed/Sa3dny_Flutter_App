@@ -27,7 +27,7 @@ class ServiceDetailCard extends StatelessWidget {
           color: Colors.transparent,
           child: InkWell(
             onTap: () {
-              // الآن النقر على أي مكان في الكارت سينقلك لصفحة الحجز
+          
               Navigator.push(
                 context,
                 MaterialPageRoute(
@@ -51,7 +51,7 @@ class ServiceDetailCard extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  // النصف العلوي: الصورة
+              
                   Container(
                     height: imageHeight,
                     width: double.infinity,
@@ -68,7 +68,7 @@ class ServiceDetailCard extends StatelessWidget {
                     child: Image.asset(imagePath, fit: BoxFit.contain),
                   ),
 
-                  // النصف السفلي: العنوان والزر
+              
                   Expanded(
                     child: Padding(
                       padding: const EdgeInsets.all(15.0),
@@ -85,8 +85,7 @@ class ServiceDetailCard extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: 10),
-                          // أبقينا على الزر ليعطي تلميحاً للمستخدم (Visual Cue)
-                          // ولكن النقر يعمل على الكارت كله الآن
+                        
                           IgnorePointer(
                             child: ElevatedButton(
                               style: ElevatedButton.styleFrom(
@@ -101,7 +100,7 @@ class ServiceDetailCard extends StatelessWidget {
                                 ),
                               ),
                               onPressed:
-                                  () {}, // لا نحتاج للأكشن هنا لأن الأب (InkWell) سيتولى الأمر
+                                  () {}, 
                               child: Text(
                                 S.of(context).bookNow,
                                 style: const TextStyle(

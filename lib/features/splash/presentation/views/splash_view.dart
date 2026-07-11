@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:sa3dny/features/auth/login/presentation/views/login_view.dart';
-import 'package:sa3dny/features/home/presentation/views/home_view.dart';
-import 'package:sa3dny/features/splash/presentation/views/widgets/animated_logo.dart';
 import 'package:sa3dny/core/utils/token_storage.dart';
+import 'package:sa3dny/features/auth/presentation/views/login/login_view.dart';
+import 'package:sa3dny/features/auth/presentation/views/pending_approval/pending_approval_view.dart';
+import 'package:sa3dny/features/home/presentation/views/home_view.dart';
+import 'package:sa3dny/features/home/presentation/views/provider_home/provider_home_view.dart';
+import 'package:sa3dny/features/splash/presentation/widgets/animated_logo.dart';
 
 class SplashView extends StatefulWidget {
   const SplashView({super.key});
 
-  static const String routeName = "splashView";
   @override
   State<SplashView> createState() => _SplashViewState();
 }
@@ -19,22 +20,43 @@ class _SplashViewState extends State<SplashView> {
     _navigateToNextScreen();
   }
 
-  void _navigateToNextScreen() async {
+  Future<void> _navigateToNextScreen() async {
     await Future.delayed(const Duration(milliseconds: 3500));
-    
-    final String? token = await TokenStorage.getToken();
-
     if (!mounted) return;
 
-    if (token != null) {
+   
+    final pendingEmail = await TokenStorage.getPendingProviderEmail();
+    if (pendingEmail != null && pendingEmail.isNotEmpty) {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => const HomeView()),
+        MaterialPageRoute(
+          builder: (_) => PendingApprovalView(email: pendingEmail),
+        ),
+      );
+      return;
+    }
+
+  
+    final token = await TokenStorage.getToken();
+    if (token == null || token.isEmpty) {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) => const LoginView()),
+      );
+      return;
+    }
+
+
+    final role = await TokenStorage.getRole();
+    if (role == 'Provider') {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) => const ProviderHomeView()),
       );
     } else {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => const LoginView()),
+        MaterialPageRoute(builder: (_) => const HomeView()),
       );
     }
   }

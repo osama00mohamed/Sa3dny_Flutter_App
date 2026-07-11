@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:sa3dny/generated/l10n.dart'; // استدعاء ملف الترجمة
+import 'package:sa3dny/generated/l10n.dart';
 
 class BookingInputField extends StatelessWidget {
   final TextEditingController controller;
-  final String label; // نص التسمية المترجم
-  final String hint;  // نص التلميح المترجم
+  final String label; 
+  final String hint; 
   final IconData icon;
   final int maxLines;
   final TextInputType keyboardType;
@@ -21,7 +21,7 @@ class BookingInputField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // نتحقق من اللغة الحالية لضبط اتجاه النص (RTL أو LTR)
+
     bool isArabic = Localizations.localeOf(context).languageCode == 'ar';
 
     return Column(
@@ -40,7 +40,7 @@ class BookingInputField extends StatelessWidget {
           controller: controller,
           maxLines: maxLines,
           keyboardType: keyboardType,
-          textAlign: isArabic ? TextAlign.right : TextAlign.left, // محاذاة النص حسب اللغة
+          textAlign: isArabic ? TextAlign.right : TextAlign.left, 
           decoration: InputDecoration(
             hintText: hint,
             prefixIcon: Icon(icon, color: const Color(0xFF007052)),
@@ -64,7 +64,7 @@ class BookingInputField extends StatelessWidget {
               borderSide: const BorderSide(color: Colors.red, width: 1),
             ),
           ),
-          // رسالة الخطأ أصبحت تأتي من ملف الترجمة أيضاً
+        
           validator: (v) {
             if (v == null || v.isEmpty) {
               return S.of(context).thisIsRequired; 
